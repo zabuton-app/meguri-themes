@@ -179,7 +179,7 @@ ${section(
 
   <footer>
     <p><a href="${REPO}">Source on GitHub</a> · MIT License ·
-    <a href="https://github.com/zabuton-app/meguri/blob/main/docs/theming.md">Make your own</a></p>
+    <a href="${REPO}/blob/main/docs/theme-authoring.md">Make your own</a></p>
   </footer>
 </div>
 </body>
