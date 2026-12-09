@@ -1,0 +1,213 @@
+/*
+ * @name Snow
+ * @author Zabuton
+ * @description Falling snow and a snowman on a winter day
+ *
+ * A Meguri CSS theme.
+ *
+ * Snow falls behind the files, small flakes and snow crystals in front of
+ * them at different speeds, onto a snowdrift along the bottom bar. A
+ * snowman stands in the side rail.
+ * The frame is a winter blue in the light variant and a night navy in the
+ * dark one. The snow stops when the system asks for reduced motion. Picked
+ * by the app's light / dark switch through html[data-appearance].
+ *
+ * To use it, put this file in the themes folder and pick "Snow" in the
+ * Settings > General > Theme list ("Open themes folder" below it shows where
+ * the folder is).
+ */
+
+/* ---- Palette: dark ------------------------------------------------------ */
+
+html[data-appearance="dark"] {
+  --c-bg: #121b2b;
+  --c-surface: #1a2538;
+  --c-overlay: #26334a;
+  --c-hover: #2f3d56;
+  --c-border: #3a4862;
+  --c-border-strong: #71809b;
+
+  --c-muted: #93a1b8;
+  --c-secondary-fg: #bfcadb;
+  --c-fg: #e6edf6;
+  --c-bright-fg: #ffffff;
+  --c-highlight: #ffffff;
+
+  --c-primary: #8cc4ff;
+  --c-info: #8cc4ff;
+  --c-accent2: #ffc06b;
+  --c-success: #7ed491;
+  --c-warn: #ffb454;
+  --c-error: #ff8080;
+  --c-secondary-accent: #c3a6ff;
+  --c-special: #8cc4ff;
+
+  --c-chrome: #1c2b45;
+
+  --sn-sky: linear-gradient(180deg, #0d1524, #1b2a44);
+  --sn-drift: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22640%22 height=%2224%22 viewBox=%220 0 640 24%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 12 C70 2 150 4 230 11 S390 22 470 12 S590 2 640 12 V24 H0Z%22 fill=%22%239fb1c8%22/%3E%3Cpath d=%22M0 16 C80 8 160 10 240 15 S400 24 480 16 S600 8 640 16 V24 H0Z%22 fill=%22%23c9d6e6%22/%3E%3C/svg%3E");
+  --sn-snowman: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22160%22 viewBox=%220 0 120 160%22%3E%3Cg stroke=%22%236b4a2f%22 stroke-width=%223%22 stroke-linecap=%22round%22 fill=%22none%22%3E%3Cpath d=%22M34 86 L10 70 M18 75 L12 64%22/%3E%3Cpath d=%22M86 86 L110 68 M102 73 L109 62%22/%3E%3C/g%3E%3Cellipse cx=%2260%22 cy=%22150%22 rx=%2246%22 ry=%228%22 fill=%22%23a9bbd2%22/%3E%3Ccircle cx=%2260%22 cy=%22120%22 r=%2234%22 fill=%22%23dfe8f3%22/%3E%3Cpath d=%22M30 128 A34 34 0 0 0 90 128 A40 30 0 0 1 30 128Z%22 fill=%22%23a9bbd2%22/%3E%3Ccircle cx=%2260%22 cy=%2274%22 r=%2224%22 fill=%22%23dfe8f3%22/%3E%3Ccircle cx=%2260%22 cy=%2236%22 r=%2218%22 fill=%22%23dfe8f3%22/%3E%3Cpath d=%22M44 52 Q60 60 76 52 L77 58 Q60 66 43 58Z%22 fill=%22%23c8434b%22/%3E%3Cpath d=%22M70 56 L74 76 L66 76 L64 58Z%22 fill=%22%23c8434b%22/%3E%3Cpath d=%22M41 22 L79 22 L76 6 L44 6Z%22 fill=%22%232c3440%22/%3E%3Crect x=%2236%22 y=%2220%22 width=%2248%22 height=%225%22 rx=%222%22 fill=%22%232c3440%22/%3E%3Ccircle cx=%2253%22 cy=%2233%22 r=%222.4%22 fill=%22%232c3440%22/%3E%3Ccircle cx=%2267%22 cy=%2233%22 r=%222.4%22 fill=%22%232c3440%22/%3E%3Cpath d=%22M60 38 L76 42 L60 42Z%22 fill=%22%23e8823a%22/%3E%3Ccircle cx=%2260%22 cy=%2270%22 r=%222.4%22 fill=%22%232c3440%22/%3E%3Ccircle cx=%2260%22 cy=%2282%22 r=%222.4%22 fill=%22%232c3440%22/%3E%3Ccircle cx=%2260%22 cy=%22110%22 r=%222.6%22 fill=%22%232c3440%22/%3E%3C/svg%3E");
+  --sn-flake-opacity: 0.8;
+  --sn-small: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Cg fill=%22%23fff%22%3E%3Ccircle cx=%22135.7%22 cy=%22167.9%22 r=%221.2%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22152.4%22 cy=%22176.2%22 r=%221%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22189.0%22 cy=%22237.9%22 r=%221%22 fill-opacity=%221%22/%3E%3Ccircle cx=%2291.0%22 cy=%2227.2%22 r=%221.5%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%22178.6%22 cy=%22118.8%22 r=%221.2%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%22186.9%22 cy=%22249.5%22 r=%221%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%2210.7%22 cy=%22263.9%22 r=%221.5%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%22233.4%22 cy=%2297.9%22 r=%221.5%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%22155.7%22 cy=%22192.1%22 r=%221.2%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%22198.7%22 cy=%22137.2%22 r=%221.2%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22-0.7%22 cy=%22-1.3%22 r=%221%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22-0.7%22 cy=%22298.7%22 r=%221%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22299.3%22 cy=%22-1.3%22 r=%221%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22299.3%22 cy=%22298.7%22 r=%221%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2294.6%22 cy=%2268.9%22 r=%221.2%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%2221.1%22 cy=%22229.9%22 r=%221.2%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%22254.0%22 cy=%22116.0%22 r=%221%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%2264.1%22 cy=%22278.1%22 r=%221%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22112.6%22 cy=%22212.7%22 r=%221.2%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%22169.9%22 cy=%2259.5%22 r=%221.5%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22101.1%22 cy=%2293.4%22 r=%221%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22227.4%22 cy=%2235.4%22 r=%221%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%223.3%22 cy=%22139.5%22 r=%221.2%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%22303.3%22 cy=%22139.5%22 r=%221.2%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%22204.6%22 cy=%2256.5%22 r=%221.5%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%22-4.4%22 cy=%22230.9%22 r=%221.2%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22295.6%22 cy=%22230.9%22 r=%221.2%22 fill-opacity=%221%22/%3E%3Ccircle cx=%2235.0%22 cy=%22126.2%22 r=%221%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%2280.9%22 cy=%22291.3%22 r=%221.5%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22-0.6%22 cy=%225.9%22 r=%221%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22-0.6%22 cy=%22305.9%22 r=%221%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22299.4%22 cy=%225.9%22 r=%221%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22299.4%22 cy=%22305.9%22 r=%221%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22-1.2%22 cy=%22180.6%22 r=%221.5%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%22298.8%22 cy=%22180.6%22 r=%221.5%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%2212.6%22 cy=%2243.9%22 r=%221.2%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%222.9%22 cy=%22183.1%22 r=%221.2%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22302.9%22 cy=%22183.1%22 r=%221.2%22 fill-opacity=%221%22/%3E%3Ccircle cx=%2222.0%22 cy=%2227.0%22 r=%221.5%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%224.7%22 cy=%22110.6%22 r=%221.5%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22304.7%22 cy=%22110.6%22 r=%221.5%22 fill-opacity=%221%22/%3E%3Ccircle cx=%2238.2%22 cy=%22176.2%22 r=%221.5%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%22260.0%22 cy=%2254.8%22 r=%221%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22272.5%22 cy=%22245.3%22 r=%221%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%2247.5%22 cy=%22188.7%22 r=%221.5%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%22206.1%22 cy=%22116.5%22 r=%221.2%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%22126.4%22 cy=%2231.2%22 r=%221%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2271.5%22 cy=%22211.4%22 r=%221.2%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22247.1%22 cy=%22178.9%22 r=%221.2%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%22278.8%22 cy=%22293.2%22 r=%221%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%22143.8%22 cy=%22196.1%22 r=%221.5%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%2284.1%22 cy=%22275.2%22 r=%221%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%2220.7%22 cy=%22123.4%22 r=%221%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%2214.0%22 cy=%2284.6%22 r=%221.5%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%2227.7%22 cy=%2241.5%22 r=%221.2%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22197.1%22 cy=%22207.4%22 r=%221.5%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%22177.0%22 cy=%22277.1%22 r=%221.2%22 fill-opacity=%220.9%22/%3E%3C/g%3E%3C/svg%3E");
+  --sn-big: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22520%22 height=%22520%22%3E%3Cdefs%3E%3Cg id=%22f%22%3E%3Cpath d=%22M0 0V-10M0 -4L-3 -7M0 -4L3 -7M0 -7.5L-2 -9.5M0 -7.5L2 -9.5%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0 0V-10M0 -4L-3 -7M0 -4L3 -7M0 -7.5L-2 -9.5M0 -7.5L2 -9.5%22 transform=%22rotate(60)%22/%3E%3Cpath d=%22M0 0V-10M0 -4L-3 -7M0 -4L3 -7M0 -7.5L-2 -9.5M0 -7.5L2 -9.5%22 transform=%22rotate(120)%22/%3E%3Cpath d=%22M0 0V-10M0 -4L-3 -7M0 -4L3 -7M0 -7.5L-2 -9.5M0 -7.5L2 -9.5%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0 0V-10M0 -4L-3 -7M0 -4L3 -7M0 -7.5L-2 -9.5M0 -7.5L2 -9.5%22 transform=%22rotate(240)%22/%3E%3Cpath d=%22M0 0V-10M0 -4L-3 -7M0 -4L3 -7M0 -7.5L-2 -9.5M0 -7.5L2 -9.5%22 transform=%22rotate(300)%22/%3E%3C/g%3E%3C/defs%3E%3Cg fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.4%22 stroke-linecap=%22round%22%3E%3Cuse href=%22%23f%22 opacity=%220.7%22 transform=%22translate(323.9 385.7) rotate(50) scale(0.55)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.7%22 transform=%22translate(337.5 468.5) rotate(22) scale(0.55)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.7%22 transform=%22translate(198.0 53.0) rotate(1) scale(0.7)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.7%22 transform=%22translate(212.2 94.7) rotate(10) scale(1)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.7%22 transform=%22translate(72.2 321.1) rotate(8) scale(0.7)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.85%22 transform=%22translate(108.9 112.1) rotate(52) scale(0.7)%22/%3E%3Cuse href=%22%23f%22 opacity=%221%22 transform=%22translate(163.1 103.4) rotate(11) scale(0.7)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.85%22 transform=%22translate(102.4 501.9) rotate(18) scale(1)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.85%22 transform=%22translate(215.8 486.6) rotate(4) scale(0.85)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.85%22 transform=%22translate(425.0 304.8) rotate(4) scale(0.85)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.85%22 transform=%22translate(425.6 250.0) rotate(11) scale(0.85)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.85%22 transform=%22translate(366.4 29.6) rotate(57) scale(0.55)%22/%3E%3Cuse href=%22%23f%22 opacity=%221%22 transform=%22translate(439.3 9.4) rotate(22) scale(1)%22/%3E%3Cuse href=%22%23f%22 opacity=%221%22 transform=%22translate(439.3 529.4) rotate(22) scale(1)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.7%22 transform=%22translate(437.4 235.5) rotate(37) scale(0.7)%22/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---- Palette: light ----------------------------------------------------- */
+
+html[data-appearance="light"] {
+  --c-bg: #eef3f8;
+  --c-surface: #e4ebf3;
+  --c-overlay: #cbd6e2;
+  --c-hover: #bac8d7;
+  --c-border: #a9b8c9;
+  --c-border-strong: #6b7c92;
+
+  --c-muted: #56657a;
+  --c-secondary-fg: #36445a;
+  --c-fg: #172233;
+  --c-bright-fg: #000000;
+  --c-highlight: #000000;
+
+  --c-primary: #2f69a8;
+  --c-info: #0b5cad;
+  --c-accent2: #8a5a00;
+  --c-success: #1b7a2e;
+  --c-warn: #a14d00;
+  --c-error: #b3261e;
+  --c-secondary-accent: #6a3fc2;
+  --c-special: #0b5cad;
+
+  --c-chrome: #4d6f96;
+
+  --sn-sky: linear-gradient(180deg, #c9d8e8, #eef3f8 70%);
+  --sn-drift: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22640%22 height=%2224%22 viewBox=%220 0 640 24%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 12 C70 2 150 4 230 11 S390 22 470 12 S590 2 640 12 V24 H0Z%22 fill=%22%23d3dfec%22/%3E%3Cpath d=%22M0 16 C80 8 160 10 240 15 S400 24 480 16 S600 8 640 16 V24 H0Z%22 fill=%22%23ffffff%22/%3E%3C/svg%3E");
+  --sn-snowman: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22160%22 viewBox=%220 0 120 160%22%3E%3Cg stroke=%22%236b4a2f%22 stroke-width=%223%22 stroke-linecap=%22round%22 fill=%22none%22%3E%3Cpath d=%22M34 86 L10 70 M18 75 L12 64%22/%3E%3Cpath d=%22M86 86 L110 68 M102 73 L109 62%22/%3E%3C/g%3E%3Cellipse cx=%2260%22 cy=%22150%22 rx=%2246%22 ry=%228%22 fill=%22%23d3dfec%22/%3E%3Ccircle cx=%2260%22 cy=%22120%22 r=%2234%22 fill=%22%23ffffff%22/%3E%3Cpath d=%22M30 128 A34 34 0 0 0 90 128 A40 30 0 0 1 30 128Z%22 fill=%22%23d3dfec%22/%3E%3Ccircle cx=%2260%22 cy=%2274%22 r=%2224%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2260%22 cy=%2236%22 r=%2218%22 fill=%22%23ffffff%22/%3E%3Cpath d=%22M44 52 Q60 60 76 52 L77 58 Q60 66 43 58Z%22 fill=%22%23c8434b%22/%3E%3Cpath d=%22M70 56 L74 76 L66 76 L64 58Z%22 fill=%22%23c8434b%22/%3E%3Cpath d=%22M41 22 L79 22 L76 6 L44 6Z%22 fill=%22%232c3440%22/%3E%3Crect x=%2236%22 y=%2220%22 width=%2248%22 height=%225%22 rx=%222%22 fill=%22%232c3440%22/%3E%3Ccircle cx=%2253%22 cy=%2233%22 r=%222.4%22 fill=%22%232c3440%22/%3E%3Ccircle cx=%2267%22 cy=%2233%22 r=%222.4%22 fill=%22%232c3440%22/%3E%3Cpath d=%22M60 38 L76 42 L60 42Z%22 fill=%22%23e8823a%22/%3E%3Ccircle cx=%2260%22 cy=%2270%22 r=%222.4%22 fill=%22%232c3440%22/%3E%3Ccircle cx=%2260%22 cy=%2282%22 r=%222.4%22 fill=%22%232c3440%22/%3E%3Ccircle cx=%2260%22 cy=%22110%22 r=%222.6%22 fill=%22%232c3440%22/%3E%3C/svg%3E");
+  /* White flakes would vanish on the pale sky: these are blue-gray. */
+  --sn-flake-opacity: 0.9;
+  --sn-small: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Cg fill=%22%238ea8c6%22%3E%3Ccircle cx=%22135.7%22 cy=%22167.9%22 r=%221.2%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22152.4%22 cy=%22176.2%22 r=%221%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22189.0%22 cy=%22237.9%22 r=%221%22 fill-opacity=%221%22/%3E%3Ccircle cx=%2291.0%22 cy=%2227.2%22 r=%221.5%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%22178.6%22 cy=%22118.8%22 r=%221.2%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%22186.9%22 cy=%22249.5%22 r=%221%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%2210.7%22 cy=%22263.9%22 r=%221.5%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%22233.4%22 cy=%2297.9%22 r=%221.5%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%22155.7%22 cy=%22192.1%22 r=%221.2%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%22198.7%22 cy=%22137.2%22 r=%221.2%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22-0.7%22 cy=%22-1.3%22 r=%221%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22-0.7%22 cy=%22298.7%22 r=%221%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22299.3%22 cy=%22-1.3%22 r=%221%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22299.3%22 cy=%22298.7%22 r=%221%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2294.6%22 cy=%2268.9%22 r=%221.2%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%2221.1%22 cy=%22229.9%22 r=%221.2%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%22254.0%22 cy=%22116.0%22 r=%221%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%2264.1%22 cy=%22278.1%22 r=%221%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22112.6%22 cy=%22212.7%22 r=%221.2%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%22169.9%22 cy=%2259.5%22 r=%221.5%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22101.1%22 cy=%2293.4%22 r=%221%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22227.4%22 cy=%2235.4%22 r=%221%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%223.3%22 cy=%22139.5%22 r=%221.2%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%22303.3%22 cy=%22139.5%22 r=%221.2%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%22204.6%22 cy=%2256.5%22 r=%221.5%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%22-4.4%22 cy=%22230.9%22 r=%221.2%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22295.6%22 cy=%22230.9%22 r=%221.2%22 fill-opacity=%221%22/%3E%3Ccircle cx=%2235.0%22 cy=%22126.2%22 r=%221%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%2280.9%22 cy=%22291.3%22 r=%221.5%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22-0.6%22 cy=%225.9%22 r=%221%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22-0.6%22 cy=%22305.9%22 r=%221%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22299.4%22 cy=%225.9%22 r=%221%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22299.4%22 cy=%22305.9%22 r=%221%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22-1.2%22 cy=%22180.6%22 r=%221.5%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%22298.8%22 cy=%22180.6%22 r=%221.5%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%2212.6%22 cy=%2243.9%22 r=%221.2%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%222.9%22 cy=%22183.1%22 r=%221.2%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22302.9%22 cy=%22183.1%22 r=%221.2%22 fill-opacity=%221%22/%3E%3Ccircle cx=%2222.0%22 cy=%2227.0%22 r=%221.5%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%224.7%22 cy=%22110.6%22 r=%221.5%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22304.7%22 cy=%22110.6%22 r=%221.5%22 fill-opacity=%221%22/%3E%3Ccircle cx=%2238.2%22 cy=%22176.2%22 r=%221.5%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%22260.0%22 cy=%2254.8%22 r=%221%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22272.5%22 cy=%22245.3%22 r=%221%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%2247.5%22 cy=%22188.7%22 r=%221.5%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%22206.1%22 cy=%22116.5%22 r=%221.2%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%22126.4%22 cy=%2231.2%22 r=%221%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2271.5%22 cy=%22211.4%22 r=%221.2%22 fill-opacity=%221%22/%3E%3Ccircle cx=%22247.1%22 cy=%22178.9%22 r=%221.2%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%22278.8%22 cy=%22293.2%22 r=%221%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%22143.8%22 cy=%22196.1%22 r=%221.5%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%2284.1%22 cy=%22275.2%22 r=%221%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%2220.7%22 cy=%22123.4%22 r=%221%22 fill-opacity=%220.6%22/%3E%3Ccircle cx=%2214.0%22 cy=%2284.6%22 r=%221.5%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%2227.7%22 cy=%2241.5%22 r=%221.2%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22197.1%22 cy=%22207.4%22 r=%221.5%22 fill-opacity=%220.75%22/%3E%3Ccircle cx=%22177.0%22 cy=%22277.1%22 r=%221.2%22 fill-opacity=%220.9%22/%3E%3C/g%3E%3C/svg%3E");
+  --sn-big: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22520%22 height=%22520%22%3E%3Cdefs%3E%3Cg id=%22f%22%3E%3Cpath d=%22M0 0V-10M0 -4L-3 -7M0 -4L3 -7M0 -7.5L-2 -9.5M0 -7.5L2 -9.5%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0 0V-10M0 -4L-3 -7M0 -4L3 -7M0 -7.5L-2 -9.5M0 -7.5L2 -9.5%22 transform=%22rotate(60)%22/%3E%3Cpath d=%22M0 0V-10M0 -4L-3 -7M0 -4L3 -7M0 -7.5L-2 -9.5M0 -7.5L2 -9.5%22 transform=%22rotate(120)%22/%3E%3Cpath d=%22M0 0V-10M0 -4L-3 -7M0 -4L3 -7M0 -7.5L-2 -9.5M0 -7.5L2 -9.5%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0 0V-10M0 -4L-3 -7M0 -4L3 -7M0 -7.5L-2 -9.5M0 -7.5L2 -9.5%22 transform=%22rotate(240)%22/%3E%3Cpath d=%22M0 0V-10M0 -4L-3 -7M0 -4L3 -7M0 -7.5L-2 -9.5M0 -7.5L2 -9.5%22 transform=%22rotate(300)%22/%3E%3C/g%3E%3C/defs%3E%3Cg fill=%22none%22 stroke=%22%238ea8c6%22 stroke-width=%221.4%22 stroke-linecap=%22round%22%3E%3Cuse href=%22%23f%22 opacity=%220.7%22 transform=%22translate(323.9 385.7) rotate(50) scale(0.55)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.7%22 transform=%22translate(337.5 468.5) rotate(22) scale(0.55)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.7%22 transform=%22translate(198.0 53.0) rotate(1) scale(0.7)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.7%22 transform=%22translate(212.2 94.7) rotate(10) scale(1)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.7%22 transform=%22translate(72.2 321.1) rotate(8) scale(0.7)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.85%22 transform=%22translate(108.9 112.1) rotate(52) scale(0.7)%22/%3E%3Cuse href=%22%23f%22 opacity=%221%22 transform=%22translate(163.1 103.4) rotate(11) scale(0.7)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.85%22 transform=%22translate(102.4 501.9) rotate(18) scale(1)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.85%22 transform=%22translate(215.8 486.6) rotate(4) scale(0.85)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.85%22 transform=%22translate(425.0 304.8) rotate(4) scale(0.85)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.85%22 transform=%22translate(425.6 250.0) rotate(11) scale(0.85)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.85%22 transform=%22translate(366.4 29.6) rotate(57) scale(0.55)%22/%3E%3Cuse href=%22%23f%22 opacity=%221%22 transform=%22translate(439.3 9.4) rotate(22) scale(1)%22/%3E%3Cuse href=%22%23f%22 opacity=%221%22 transform=%22translate(439.3 529.4) rotate(22) scale(1)%22/%3E%3Cuse href=%22%23f%22 opacity=%220.7%22 transform=%22translate(437.4 235.5) rotate(37) scale(0.7)%22/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---- The scene ---------------------------------------------------------- */
+
+/* The page shows through the file list, so the scene goes behind it: the
+   sky on body, like the Sky theme. */
+html[data-appearance] body {
+  /* A stacking context of its own, so the snow below (z-index: -1) sits on
+     top of this background and still behind the app. */
+  isolation: isolate;
+  background-image: var(--sn-sky);
+  background-size: 100% 100%;
+  background-attachment: fixed;
+}
+
+/* A snowdrift along the top of the bottom bar, the whole width of the
+   window, in front of the list: the files scroll under it. It sits on the
+   player bar while one is open, and on the footer otherwise. */
+[data-slot="status-bar"],
+[data-slot="audio-player-bar"] {
+  position: relative;
+}
+[data-slot="status-bar"]::before,
+[data-slot="audio-player-bar"]::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: var(--sn-drift) left bottom / 640px 100% repeat-x;
+  pointer-events: none;
+}
+[data-slot="content-panel"]:has([data-slot="audio-player-bar"])
+  [data-slot="status-bar"]::before {
+  content: none;
+}
+
+/* The snow: small flakes behind, snow crystals in front, each a tile taller than the window by one tile,
+   sliding down by one tile and starting over, so the loop has no seam.
+   They move with transform, which the compositor animates without
+   repainting the page. They sit behind the app, so they show in the list
+   and not over the files or the frame. */
+html[data-appearance] body::before,
+html[data-appearance] body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  opacity: var(--sn-flake-opacity);
+  pointer-events: none;
+}
+html[data-appearance] body::before {
+  top: -300px;
+  height: calc(100% + 300px);
+  background: var(--sn-small) 0 0 / 300px 300px;
+  animation: sn-fall-small 18s linear infinite;
+}
+html[data-appearance] body::after {
+  top: -520px;
+  height: calc(100% + 520px);
+  background: var(--sn-big) 0 0 / 520px 520px;
+  animation: sn-fall-big 20s linear infinite;
+}
+@keyframes sn-fall-small {
+  to {
+    transform: translateY(300px);
+  }
+}
+@keyframes sn-fall-big {
+  to {
+    transform: translateY(520px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-appearance] body::before,
+  html[data-appearance] body::after {
+    animation: none;
+  }
+}
+
+/* ---- The frame ---------------------------------------------------------- */
+
+/* The snowman stands in the rail, in the empty stretch above its bottom
+   buttons, where the files never cover him. The rail keeps its color
+   (--c-chrome) under him. */
+[data-slot="workspace-rail"] {
+  background-image: var(--sn-snowman);
+  background-position: center bottom 168px;
+  background-size: 48px 64px;
+  background-repeat: no-repeat;
+}
+
+/* The palette is redefined inside the bars, so their icons, fields, hover
+   states and the selected workspace's marker turn white on blue without
+   touching each element. */
+html[data-appearance="dark"]
+  :is([data-slot="workspace-rail"], [data-slot="title-bar"]) {
+  --c-bg: #1c2b45;
+  --c-surface: #19263d;
+  --c-overlay: #162236;
+  --c-hover: #3c495f;
+  --c-border: #556074;
+  --c-border-strong: #828a99;
+  --c-muted: #dddfe3;
+  --c-secondary-fg: #eff0f2;
+  --c-fg: #ffffff;
+  --c-bright-fg: #ffffff;
+  --c-primary: #ffffff;
+}
+html[data-appearance="light"]
+  :is([data-slot="workspace-rail"], [data-slot="title-bar"]) {
+  --c-bg: #4d6f96;
+  --c-surface: #446284;
+  --c-overlay: #3c5775;
+  --c-hover: #6683a5;
+  --c-border: #7a93b0;
+  --c-border-strong: #9db0c5;
+  --c-muted: #e4e9ef;
+  --c-secondary-fg: #f3f5f8;
+  --c-fg: #ffffff;
+  --c-bright-fg: #ffffff;
+  --c-primary: #ffffff;
+}

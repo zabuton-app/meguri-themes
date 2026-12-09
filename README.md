@@ -29,13 +29,19 @@ Made and kept by Zabuton, the makers of Meguri.
 
 | Theme | Look | Dark | Light |
 | ----- | ---- | ---- | ----- |
+| [Blue](themes/official/blue/) | A blue frame around a plain gray app | ![Blue, dark](themes/official/blue/dark.png) | ![Blue, light](themes/official/blue/light.png) |
 | [Candy](themes/official/candy/) | Candy pop, from kizami | ![Candy, dark](themes/official/candy/dark.png) | ![Candy, light](themes/official/candy/light.png) |
 | [Cyberpunk](themes/official/cyberpunk/) | Neon on black | ![Cyberpunk, dark](themes/official/cyberpunk/dark.png) | ![Cyberpunk, light](themes/official/cyberpunk/light.png) |
 | [Fuji](themes/official/fuji/) | Mount Fuji in Japanese colors | ![Fuji, dark](themes/official/fuji/dark.png) | ![Fuji, light](themes/official/fuji/light.png) |
+| [Green](themes/official/green/) | A green frame around a plain gray app | ![Green, dark](themes/official/green/dark.png) | ![Green, light](themes/official/green/light.png) |
 | [High Contrast](themes/official/high-contrast/) | 7:1 text, bold lines | ![High Contrast, dark](themes/official/high-contrast/dark.png) | ![High Contrast, light](themes/official/high-contrast/light.png) |
 | [Matrix](themes/official/matrix/) | Green terminal rain | ![Matrix, dark](themes/official/matrix/dark.png) | ![Matrix, light](themes/official/matrix/light.png) |
 | [OLED](themes/official/oled/) | True black | ![OLED, dark](themes/official/oled/dark.png) | ![OLED, light](themes/official/oled/light.png) |
+| [Rainbow](themes/official/rainbow/) | A drifting rainbow frame around a plain gray app | ![Rainbow, dark](themes/official/rainbow/dark.png) | ![Rainbow, light](themes/official/rainbow/light.png) |
+| [Red](themes/official/red/) | A red frame around a plain gray app | ![Red, dark](themes/official/red/dark.png) | ![Red, light](themes/official/red/light.png) |
 | [Sky](themes/official/sky/) | Sky, clouds and trees | ![Sky, dark](themes/official/sky/dark.png) | ![Sky, light](themes/official/sky/light.png) |
+| [Snow](themes/official/snow/) | Falling snow and a snowman on a winter day | ![Snow, dark](themes/official/snow/dark.png) | ![Snow, light](themes/official/snow/light.png) |
+| [Yellow](themes/official/yellow/) | A yellow frame around a plain gray app | ![Yellow, dark](themes/official/yellow/dark.png) | ![Yellow, light](themes/official/yellow/light.png) |
 
 ## Community themes
 
