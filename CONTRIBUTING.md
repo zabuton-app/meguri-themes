@@ -44,6 +44,9 @@ The theme must:
   Meguri blocks anything else, so the theme would show without them
 - Stay under 1 MiB, and each screenshot under 1 MiB
 
+[Making a Meguri theme](docs/theme-authoring.md) explains how to build one,
+from a plain recolor to a scene with animation, and the traps to avoid.
+
 Use the variables and the `data-slot` hooks that the Theming page documents.
 They keep working across Meguri updates. A rule that reaches anything else (a
 utility class, an element without a `data-slot`) may break when Meguri

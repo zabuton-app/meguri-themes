@@ -19,9 +19,11 @@ switch, and meets the contrast minimums of Meguri's built-in themes.
    folder**.
 3. Put the file there. It appears in the **Theme** list right away; pick it.
 
-To make your own, start from any theme here and read
-[Theming](https://github.com/zabuton-app/meguri/blob/main/docs/theming.md) in
-the Meguri repository.
+To make your own, read [Making a Meguri theme](docs/theme-authoring.md): the
+files, the palette and its checks, and recipes for everything the official
+themes do. Meguri's own
+[Theming](https://github.com/zabuton-app/meguri/blob/main/docs/theming.md)
+page is the reference for what a theme may rely on.
 
 ## Official themes
 
