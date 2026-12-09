@@ -5,7 +5,7 @@
 ## Checklist
 
 - [ ] One folder under `themes/community/`, with `<folder name>.css`, `dark.png` and `light.png`
-- [ ] `@name` and `@author` at the top of the file
+- [ ] `@name`, `@author` and `@description` at the top of the file
 - [ ] A row in the Community themes table in `README.md`
 - [ ] `npm test` passes
 - [ ] I agree to release this theme and its screenshots under the MIT License of this repository

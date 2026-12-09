@@ -6,10 +6,15 @@ app that lists, searches and plays your local videos, images and audio.
 Each theme has a dark and a light variant, picked by Meguri's Light / Dark
 switch, and meets the contrast minimums of Meguri's built-in themes.
 
+**Browse and download them in the
+[gallery](https://zabuton-app.github.io/meguri-themes/).**
+
 ## Installing a theme
 
-1. Open the theme's folder below and download its `.css` file (open the file,
-   then **Download raw file**).
+1. Press **Download** on the theme in the
+   [gallery](https://zabuton-app.github.io/meguri-themes/), or open the
+   theme's folder below and download its `.css` file (open the file, then
+   **Download raw file**).
 2. In Meguri, open **Settings → General → CSS theme** and press **Open themes
    folder**.
 3. Put the file there. It appears in the **Theme** list right away; pick it.

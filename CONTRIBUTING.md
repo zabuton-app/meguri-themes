@@ -18,16 +18,19 @@ themes are kept by the maintainers.
 
 ## The theme file
 
-Start the file with a comment that names the theme and you:
+Start the file with a comment that names the theme and you, and says in a
+few words what it looks like:
 
 ```css
 /*
  * @name Autumn Leaves
  * @author Your Name or GitHub handle
+ * @description Red and gold leaves on warm paper
  */
 ```
 
-Meguri shows `@name` in its **Theme** list.
+Meguri shows `@name` in its **Theme** list, and the
+[gallery](https://zabuton-app.github.io/meguri-themes/) shows all three.
 
 The theme must:
 
