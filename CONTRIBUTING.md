@@ -62,6 +62,14 @@ npm test
 
 ## License
 
-By opening a pull request, you agree that your theme and screenshots are
-released under the [MIT License](LICENSE) of this repository. Do not submit
-anything you made from another person's work without their permission.
+You keep the copyright of your theme and screenshots. By opening a pull
+request, you agree that:
+
+- They are released under the [MIT License](LICENSE) of this repository
+- The maintainers may edit, adapt or remove them, for example to keep a theme
+  working when Meguri changes, and you will not assert your moral rights as
+  an author (such as the right to the integrity of the work) against those
+  changes. The `@author` line keeps your name on the theme
+
+Do not submit anything you made from another person's work without their
+permission.
