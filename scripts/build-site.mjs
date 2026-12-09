@@ -21,11 +21,21 @@ const esc = (s) =>
       ],
   );
 
+// Only regular files are read or published: a symlink committed in place of a
+// theme file would otherwise publish whatever it points at on the runner. The
+// checks refuse them too; this holds if the build is ever run without them.
+function regularFile(file) {
+  if (!fs.lstatSync(file).isFile()) {
+    throw new Error(`not a regular file: ${path.relative(root, file)}`);
+  }
+  return file;
+}
+
 const themes = listThemes().map((t) => {
   // The checks reject other names; refuse them here too, since the name goes
   // into paths and URLs.
   if (!FOLDER_NAME.test(t.name)) throw new Error(`bad folder name: ${t.name}`);
-  const css = fs.readFileSync(t.cssPath, "utf8");
+  const css = fs.readFileSync(regularFile(t.cssPath), "utf8");
   return {
     ...t,
     title: headerTag(css, "name") ?? t.name,
@@ -184,7 +194,7 @@ for (const t of themes) {
   const dest = path.join(OUT, "themes", t.kind, t.name);
   fs.mkdirSync(dest, { recursive: true });
   for (const file of [`${t.name}.css`, "dark.png", "light.png"]) {
-    fs.copyFileSync(path.join(t.dir, file), path.join(dest, file));
+    fs.copyFileSync(regularFile(path.join(t.dir, file)), path.join(dest, file));
   }
 }
 console.log(`built ${themes.length} themes into ${path.relative(root, OUT)}/`);

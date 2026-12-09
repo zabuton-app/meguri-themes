@@ -112,6 +112,17 @@ for (const { kind, name, dir, cssPath } of themes) {
       }
     });
 
+    // A symlink committed in place of a file would make the gallery build
+    // publish whatever it points at on the runner.
+    it("holds only regular files", () => {
+      for (const file of fs.readdirSync(dir)) {
+        assert.ok(
+          fs.lstatSync(path.join(dir, file)).isFile(),
+          `${file} is not a regular file`,
+        );
+      }
+    });
+
     it("keeps its files under 1 MiB each", () => {
       for (const file of fs.readdirSync(dir)) {
         const max = file.endsWith(".png") ? MAX_PNG_BYTES : MAX_CSS_BYTES;
