@@ -140,6 +140,13 @@ const html = `<!doctype html>
     background: var(--accent); color: var(--accent-fg);
   }
   .card:has(input:focus-visible) .switch { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .show-all { display: flex; align-items: center; gap: .6rem; margin-top: 2rem; color: var(--muted); }
+  .show-all input { position: absolute; opacity: 0; pointer-events: none; }
+  .show-all:has(input[value="dark"]:checked) label[for="all-dark"],
+  .show-all:has(input[value="light"]:checked) label[for="all-light"] {
+    background: var(--accent); color: var(--accent-fg);
+  }
+  .show-all:has(input:focus-visible) .switch { outline: 2px solid var(--accent); outline-offset: 2px; }
   .desc { font-size: .95rem; }
   .by { color: var(--muted); font-size: .85rem; }
   .btn {
@@ -169,6 +176,15 @@ const html = `<!doctype html>
       <li>Move the file there. It appears in the <strong>Theme</strong> list right away; pick it.</li>
     </ol>
   </section>
+
+  <div class="show-all">
+    <span id="all-label">Show every theme in</span>
+    <input type="radio" name="all" id="all-dark" value="dark" checked aria-describedby="all-label">
+    <input type="radio" name="all" id="all-light" value="light" aria-describedby="all-label">
+    <div class="switch">
+      <label for="all-dark">Dark</label><label for="all-light">Light</label>
+    </div>
+  </div>
 ${section("official", "Official themes", "Made and kept by Zabuton, the makers of Meguri.", "")}
 ${section(
   "community",
@@ -182,6 +198,16 @@ ${section(
     <a href="${REPO}/blob/main/docs/theme-authoring.md">Make your own</a></p>
   </footer>
 </div>
+<script>
+  // Sets every card's own switch, so each card can still be switched after.
+  for (const all of document.querySelectorAll('input[name="all"]')) {
+    all.addEventListener("change", () => {
+      for (const r of document.querySelectorAll('.card input[value="' + all.value + '"]')) {
+        r.checked = true;
+      }
+    });
+  }
+</script>
 </body>
 </html>
 `;
