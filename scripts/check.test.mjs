@@ -154,6 +154,10 @@ for (const { kind, name, dir } of themes) {
 
     it("fetches nothing: no @import, and url() only with data:", () => {
       assert.doesNotMatch(css, /@import\b/i);
+      // A courtesy check, so a theme does not ship with parts that never
+      // load: it reads the text, not parsed CSS, and CSS escapes can slip
+      // past it. What stops a theme from fetching anything is Meguri's
+      // Content Security Policy, which allows only the app itself and data:.
       // Drop the data: URIs first: an inline SVG has url(#id) references of
       // its own.
       const rest = css.replace(
