@@ -1,5 +1,6 @@
 // Checks every theme under themes/official/ and themes/community/: the files
-// a theme folder must hold, the header comment, the size, that it fetches
+// a theme folder must hold, the header comment (which the site is built
+// from), the size, that it fetches
 // nothing, and that each variant meets the contrast minimums Meguri corrects
 // its built-in schemes to (FLOORS in Meguri's src/themes/derive.ts). A CSS
 // theme is applied as written, so nothing in the app would catch a theme
@@ -8,10 +9,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { fileURLToPath } from "node:url";
+import { headerTag, listThemes, root } from "./themes.mjs";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const KINDS = ["official", "community"];
 const MAX_CSS_BYTES = 1024 * 1024;
 const MAX_PNG_BYTES = 1024 * 1024;
 const FOLDER_NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -92,30 +91,16 @@ function palettes(css) {
   return out;
 }
 
-/** A tag such as @name from the comment at the top of the file. */
-function headerTag(css, tag) {
-  const comment = /^\s*\/\*([\s\S]*?)\*\//.exec(css);
-  const value = comment && new RegExp(`@${tag}[ \\t]+([^\\r\\n]+)`).exec(comment[1]);
-  return value?.[1].replace(/\*+\s*$/, "").trim() || null;
-}
-
 const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
 
-const themes = KINDS.flatMap((kind) => {
-  const dir = path.join(root, "themes", kind);
-  return fs
-    .readdirSync(dir, { withFileTypes: true })
-    .filter((e) => e.isDirectory())
-    .map((e) => ({ kind, name: e.name, dir: path.join(dir, e.name) }));
-});
+const themes = listThemes();
 
 it("finds the official themes", () => {
   assert.ok(themes.some((t) => t.kind === "official"));
 });
 
-for (const { kind, name, dir } of themes) {
+for (const { kind, name, dir, cssPath } of themes) {
   describe(`themes/${kind}/${name}`, () => {
-    const cssPath = path.join(dir, `${name}.css`);
 
     it("has a lowercase, hyphenated folder name", () => {
       assert.match(name, FOLDER_NAME);
@@ -124,6 +109,17 @@ for (const { kind, name, dir } of themes) {
     it(`holds ${name}.css, dark.png and light.png`, () => {
       for (const file of [`${name}.css`, "dark.png", "light.png"]) {
         assert.ok(fs.existsSync(path.join(dir, file)), `${file} is missing`);
+      }
+    });
+
+    // A symlink committed in place of a file would make the gallery build
+    // publish whatever it points at on the runner.
+    it("holds only regular files", () => {
+      for (const file of fs.readdirSync(dir)) {
+        assert.ok(
+          fs.lstatSync(path.join(dir, file)).isFile(),
+          `${file} is not a regular file`,
+        );
       }
     });
 
@@ -147,9 +143,10 @@ for (const { kind, name, dir } of themes) {
     if (!fs.existsSync(cssPath)) return;
     const css = fs.readFileSync(cssPath, "utf8");
 
-    it("names itself and its author in the header comment", () => {
-      assert.ok(headerTag(css, "name"), "no @name");
-      assert.ok(headerTag(css, "author"), "no @author");
+    it("has @name, @author and @description in the header comment", () => {
+      for (const tag of ["name", "author", "description"]) {
+        assert.ok(headerTag(css, tag), `no @${tag}`);
+      }
     });
 
     it("fetches nothing: no @import, and url() only with data:", () => {
