@@ -8,4 +8,4 @@
 - [ ] `@name` and `@author` at the top of the file
 - [ ] A row in the Community themes table in `README.md`
 - [ ] `npm test` passes
-- [ ] I agree to release this theme and its screenshots under the MIT License of this repository
+- [ ] I agree to release this theme and its screenshots under the MIT License of this repository, and that the maintainers may edit, adapt or remove them without my asserting moral rights against it (see the License section of `CONTRIBUTING.md`)
