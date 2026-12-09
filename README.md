@@ -1,0 +1,49 @@
+# Meguri Themes
+
+CSS themes for [Meguri](https://github.com/zabuton-app/meguri), the desktop
+app that lists, searches and plays your local videos, images and audio.
+
+Each theme has a dark and a light variant, picked by Meguri's Light / Dark
+switch, and meets the contrast minimums of Meguri's built-in themes.
+
+## Installing a theme
+
+1. Open the theme's folder below and download its `.css` file (open the file,
+   then **Download raw file**).
+2. In Meguri, open **Settings → General → CSS theme** and press **Open themes
+   folder**.
+3. Put the file there. It appears in the **Theme** list right away; pick it.
+
+To make your own, start from any theme here and read
+[Theming](https://github.com/zabuton-app/meguri/blob/main/docs/theming.md) in
+the Meguri repository.
+
+## Official themes
+
+Made and kept by Zabuton, the makers of Meguri.
+
+| Theme | Look | Dark | Light |
+| ----- | ---- | ---- | ----- |
+| [Candy](themes/official/candy/) | Candy pop, from kizami | ![Candy, dark](themes/official/candy/dark.png) | ![Candy, light](themes/official/candy/light.png) |
+| [Cyberpunk](themes/official/cyberpunk/) | Neon on black | ![Cyberpunk, dark](themes/official/cyberpunk/dark.png) | ![Cyberpunk, light](themes/official/cyberpunk/light.png) |
+| [Fuji](themes/official/fuji/) | Mount Fuji in Japanese colors | ![Fuji, dark](themes/official/fuji/dark.png) | ![Fuji, light](themes/official/fuji/light.png) |
+| [High Contrast](themes/official/high-contrast/) | 7:1 text, bold lines | ![High Contrast, dark](themes/official/high-contrast/dark.png) | ![High Contrast, light](themes/official/high-contrast/light.png) |
+| [Matrix](themes/official/matrix/) | Green terminal rain | ![Matrix, dark](themes/official/matrix/dark.png) | ![Matrix, light](themes/official/matrix/light.png) |
+| [OLED](themes/official/oled/) | True black | ![OLED, dark](themes/official/oled/dark.png) | ![OLED, light](themes/official/oled/light.png) |
+| [Sky](themes/official/sky/) | Sky, clouds and trees | ![Sky, dark](themes/official/sky/dark.png) | ![Sky, light](themes/official/sky/light.png) |
+
+## Community themes
+
+Made by Meguri users. Each is reviewed before it is added, but it is kept by
+its author.
+
+None yet. [Add yours](CONTRIBUTING.md).
+
+<!-- One row per theme, in alphabetical order:
+| [Name](themes/community/name/) | Look | Author | ![Name, dark](themes/community/name/dark.png) | ![Name, light](themes/community/name/light.png) |
+-->
+
+## License
+
+[MIT](LICENSE). Every theme here, official or from the community, is under the
+same license.
