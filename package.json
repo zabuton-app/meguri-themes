@@ -1,0 +1,13 @@
+{
+  "name": "meguri-themes",
+  "private": true,
+  "description": "CSS themes for Meguri",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test scripts/check.test.mjs"
+  }
+}
