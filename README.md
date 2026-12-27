@@ -31,8 +31,10 @@ Made and kept by Zabuton, the makers of Meguri.
 
 | Theme | Look | Dark | Light |
 | ----- | ---- | ---- | ----- |
+| [Aquarium](themes/official/aquarium/) | Fish, bubbles and jellyfish under the sea | ![Aquarium, dark](themes/official/aquarium/dark.png) | ![Aquarium, light](themes/official/aquarium/light.png) |
 | [Blue](themes/official/blue/) | A blue frame around a plain gray app | ![Blue, dark](themes/official/blue/dark.png) | ![Blue, light](themes/official/blue/light.png) |
 | [Candy](themes/official/candy/) | Candy pop, from kizami | ![Candy, dark](themes/official/candy/dark.png) | ![Candy, light](themes/official/candy/light.png) |
+| [Cinema](themes/official/cinema/) | A night at the movies behind a red curtain | ![Cinema, dark](themes/official/cinema/dark.png) | ![Cinema, light](themes/official/cinema/light.png) |
 | [Cyberpunk](themes/official/cyberpunk/) | Neon on black | ![Cyberpunk, dark](themes/official/cyberpunk/dark.png) | ![Cyberpunk, light](themes/official/cyberpunk/light.png) |
 | [Fuji](themes/official/fuji/) | Mount Fuji in Japanese colors | ![Fuji, dark](themes/official/fuji/dark.png) | ![Fuji, light](themes/official/fuji/light.png) |
 | [Green](themes/official/green/) | A green frame around a plain gray app | ![Green, dark](themes/official/green/dark.png) | ![Green, light](themes/official/green/light.png) |
@@ -41,6 +43,7 @@ Made and kept by Zabuton, the makers of Meguri.
 | [OLED](themes/official/oled/) | True black | ![OLED, dark](themes/official/oled/dark.png) | ![OLED, light](themes/official/oled/light.png) |
 | [Rainbow](themes/official/rainbow/) | A drifting rainbow frame around a plain gray app | ![Rainbow, dark](themes/official/rainbow/dark.png) | ![Rainbow, light](themes/official/rainbow/light.png) |
 | [Red](themes/official/red/) | A red frame around a plain gray app | ![Red, dark](themes/official/red/dark.png) | ![Red, light](themes/official/red/light.png) |
+| [Retro OS](themes/official/retro-os/) | A beveled 1990s desktop | ![Retro OS, dark](themes/official/retro-os/dark.png) | ![Retro OS, light](themes/official/retro-os/light.png) |
 | [Sky](themes/official/sky/) | Sky, clouds and trees | ![Sky, dark](themes/official/sky/dark.png) | ![Sky, light](themes/official/sky/light.png) |
 | [Snow](themes/official/snow/) | Falling snow and a snowman on a winter day | ![Snow, dark](themes/official/snow/dark.png) | ![Snow, light](themes/official/snow/light.png) |
 | [Yellow](themes/official/yellow/) | A yellow frame around a plain gray app | ![Yellow, dark](themes/official/yellow/dark.png) | ![Yellow, light](themes/official/yellow/light.png) |

@@ -1,0 +1,246 @@
+/*
+ * @name Cinema
+ * @author Zabuton
+ * @description A night at the movies behind a red curtain
+ *
+ * A Meguri CSS theme.
+ *
+ * A movie theater. The title bar and the side rail are a red stage curtain
+ * around a brass-rimmed panel, with marquee bulbs under the filters and a tub
+ * of popcorn in the rail. The dark variant is the auditorium with the lights
+ * down, the screen's glow above the rows of seats; the light one is the
+ * lobby, with art deco wallpaper and velvet ropes. Nothing moves. Picked by
+ * the app's light / dark switch through html[data-appearance]. Uses the
+ * public API described in Meguri's docs/theming.md, but for the last section,
+ * for a paired phone, which says so.
+ *
+ * To use it, put this file in the themes folder and pick "Cinema" in the
+ * Settings > General > Theme list ("Open themes folder" below it shows where
+ * the folder is).
+ */
+
+/* ---- Palette: dark ---------------------------------------------------------- */
+
+html[data-appearance="dark"] {
+  --c-bg: #130b0c;
+  --c-surface: #1e1214;
+  --c-overlay: #33201f;
+  --c-hover: #432b29;
+  --c-border: #4d3431;
+  --c-border-strong: #96765f;
+
+  --c-muted: #bba38f;
+  --c-secondary-fg: #d8c6b2;
+  --c-fg: #f3e8d8;
+  --c-bright-fg: #ffffff;
+  --c-highlight: #ffffff;
+
+  --c-primary: #e5b95c;
+  --c-info: #8cc0e8;
+  --c-accent2: #e5b95c;
+  --c-success: #9ccf8a;
+  --c-warn: #f0a95a;
+  --c-error: #ff8a80;
+  --c-secondary-accent: #dba6c8;
+  --c-special: #e5b95c;
+
+  --c-chrome: #5a0f1b;
+
+  --ci-brass: #b98d3e;
+  --ci-bulb: #ffdf94;
+  --ci-bulb-glow: rgb(255 200 90 / 0.35);
+  --ci-fold: linear-gradient(90deg, rgb(0 0 0 / 0.3) 0, rgb(0 0 0 / 0) 7px, rgb(255 120 120 / 0.13) 13px, rgb(0 0 0 / 0) 20px, rgb(0 0 0 / 0.3) 32px);
+  /* The rows of seats, in front of the glow of the screen. */
+  --ci-front: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='110' viewBox='0 0 160 110'%3E%3Cpath d='M-34 90V26Q-34 10 -18 10H12Q28 10 28 26V90Z' fill='%2364192a'/%3E%3Cpath d='M-27 44V28Q-27 16 -15 16H9Q21 16 21 28V44' fill='none' stroke='%238a2b3d' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='-44' y='50' width='12' height='50' rx='5' fill='%238a2b3d'/%3E%3Cpath d='M46 90V26Q46 10 62 10H92Q108 10 108 26V90Z' fill='%2364192a'/%3E%3Cpath d='M53 44V28Q53 16 65 16H89Q101 16 101 28V44' fill='none' stroke='%238a2b3d' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='36' y='50' width='12' height='50' rx='5' fill='%238a2b3d'/%3E%3Cpath d='M126 90V26Q126 10 142 10H172Q188 10 188 26V90Z' fill='%2364192a'/%3E%3Cpath d='M133 44V28Q133 16 145 16H169Q181 16 181 28V44' fill='none' stroke='%238a2b3d' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='116' y='50' width='12' height='50' rx='5' fill='%238a2b3d'/%3E%3Cpath d='M9 124V60Q9 44 25 44H55Q71 44 71 60V124Z' fill='%233f0f19'/%3E%3Cpath d='M16 78V62Q16 50 28 50H52Q64 50 64 62V78' fill='none' stroke='%2364202c' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='-1' y='84' width='12' height='50' rx='5' fill='%2364202c'/%3E%3Cpath d='M89 124V60Q89 44 105 44H135Q151 44 151 60V124Z' fill='%233f0f19'/%3E%3Cpath d='M96 78V62Q96 50 108 50H132Q144 50 144 62V78' fill='none' stroke='%2364202c' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='79' y='84' width='12' height='50' rx='5' fill='%2364202c'/%3E%3Crect x='159' y='84' width='4' height='40' fill='%2364202c'/%3E%3C/svg%3E");
+  --ci-front-size: 160px 110px;
+  --ci-wall: radial-gradient(
+    ellipse 75% 62% at 50% 0,
+    #59453a 0%,
+    #33231f 38%,
+    #130b0c 100%
+  );
+  --ci-wall-size: 100% 100%;
+  --ci-popcorn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='150' viewBox='0 0 120 150'%3E%3Cg fill='%23fff3d6' stroke='%232a070d' stroke-width='2'%3E%3Ccircle cx='28' cy='42' r='11'/%3E%3Ccircle cx='42' cy='30' r='12'/%3E%3Ccircle cx='58' cy='22' r='12'/%3E%3Ccircle cx='74' cy='30' r='12'/%3E%3Ccircle cx='90' cy='42' r='11'/%3E%3Ccircle cx='50' cy='42' r='12'/%3E%3Ccircle cx='68' cy='42' r='12'/%3E%3C/g%3E%3Cg fill='%23f2c14e'%3E%3Ccircle cx='40' cy='32' r='3'/%3E%3Ccircle cx='58' cy='26' r='3'/%3E%3Ccircle cx='75' cy='34' r='3'/%3E%3Ccircle cx='51' cy='43' r='3'/%3E%3Ccircle cx='68' cy='45' r='3'/%3E%3Ccircle cx='29' cy='44' r='3'/%3E%3Ccircle cx='89' cy='45' r='3'/%3E%3C/g%3E%3Cpath d='M18 52H102L92 142H28Z' fill='%23fff3d6'/%3E%3Cpath d='M18 52H34L41 142H28Z M52 52H68L66 142H54Z M86 52H102L92 142H79Z' fill='%23c22c3d'/%3E%3Cpath d='M18 52H102L92 142H28Z' fill='none' stroke='%232a070d' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* ---- Palette: light --------------------------------------------------------- */
+
+html[data-appearance="light"] {
+  --c-bg: #fbf3e2;
+  --c-surface: #f5ead3;
+  --c-overlay: #e2d0ae;
+  --c-hover: #d6c198;
+  --c-border: #c9b083;
+  --c-border-strong: #8a7049;
+
+  --c-muted: #6b5638;
+  --c-secondary-fg: #4f3d28;
+  --c-fg: #2c1a14;
+  --c-bright-fg: #170b07;
+  --c-highlight: #170b07;
+
+  --c-primary: #8f2036;
+  --c-info: #24598c;
+  --c-accent2: #7d5710;
+  --c-success: #3d6a2c;
+  --c-warn: #8a4b0e;
+  --c-error: #b02a1e;
+  --c-secondary-accent: #7b3f75;
+  --c-special: #8f2036;
+
+  --c-chrome: #8a1c30;
+
+  --ci-brass: #b0852f;
+  --ci-bulb: #e9a92e;
+  --ci-bulb-glow: rgb(233 169 46 / 0.3);
+  --ci-fold: linear-gradient(90deg, rgb(40 0 8 / 0.26) 0, rgb(0 0 0 / 0) 7px, rgb(255 170 170 / 0.2) 13px, rgb(0 0 0 / 0) 20px, rgb(40 0 8 / 0.26) 32px);
+  /* Velvet ropes on a red carpet, in front of the wallpaper. */
+  --ci-front: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='140' viewBox='0 0 260 140'%3E%3Cdefs%3E%3ClinearGradient id='m'%3E%3Cstop offset='0' stop-color='%23a67a2c'/%3E%3Cstop offset='.4' stop-color='%23f0d28a'/%3E%3Cstop offset='1' stop-color='%2394691f'/%3E%3C/linearGradient%3E%3CradialGradient id='o' cx='.35' cy='.3'%3E%3Cstop offset='0' stop-color='%23fbe9b8'/%3E%3Cstop offset='1' stop-color='%23b0822f'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect y='116' width='260' height='24' fill='%238f2036'/%3E%3Crect y='116' width='260' height='3' fill='%23c69a45'/%3E%3Cpath d='M-130 38Q0 128 130 38M130 38Q260 128 390 38' fill='none' stroke='%236f1424' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M-130 36Q0 125 130 36M130 36Q260 125 390 36' fill='none' stroke='%23a8324a' stroke-width='3' stroke-linecap='round'/%3E%3Cellipse cx='130' cy='119' rx='20' ry='5' fill='%238c6420'/%3E%3Crect x='112' y='112' width='36' height='7' rx='3' fill='%23c69a45'/%3E%3Crect x='126' y='28' width='8' height='86' fill='url(%23m)'/%3E%3Crect x='123' y='34' width='14' height='6' rx='2' fill='%23a67a2c'/%3E%3Ccircle cx='130' cy='20' r='9' fill='url(%23o)'/%3E%3C/svg%3E");
+  --ci-front-size: 260px 140px;
+  --ci-wall: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c9a65c' stroke-width='1' opacity='0.42'%3E%3Cpath d='M-12 40A12 12 0 0 1 12 40'/%3E%3Cpath d='M-22 40A22 22 0 0 1 22 40'/%3E%3Cpath d='M-32 40A32 32 0 0 1 32 40'/%3E%3Cpath d='M-40 40A40 40 0 0 1 40 40'/%3E%3Cpath d='M0 40L28.3 11.7'/%3E%3Cpath d='M0 40L0.0 0.0'/%3E%3Cpath d='M0 40L-28.3 11.7'/%3E%3Cpath d='M68 40A12 12 0 0 1 92 40'/%3E%3Cpath d='M58 40A22 22 0 0 1 102 40'/%3E%3Cpath d='M48 40A32 32 0 0 1 112 40'/%3E%3Cpath d='M40 40A40 40 0 0 1 120 40'/%3E%3Cpath d='M80 40L108.3 11.7'/%3E%3Cpath d='M80 40L80.0 0.0'/%3E%3Cpath d='M80 40L51.7 11.7'/%3E%3Cpath d='M28 80A12 12 0 0 1 52 80'/%3E%3Cpath d='M18 80A22 22 0 0 1 62 80'/%3E%3Cpath d='M8 80A32 32 0 0 1 72 80'/%3E%3Cpath d='M0 80A40 40 0 0 1 80 80'/%3E%3Cpath d='M40 80L68.3 51.7'/%3E%3Cpath d='M40 80L40.0 40.0'/%3E%3Cpath d='M40 80L11.7 51.7'/%3E%3C/g%3E%3C/svg%3E");
+  --ci-wall-size: 80px 80px;
+  --ci-popcorn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='150' viewBox='0 0 120 150'%3E%3Cg fill='%23fff6e0' stroke='%234a0d18' stroke-width='2'%3E%3Ccircle cx='28' cy='42' r='11'/%3E%3Ccircle cx='42' cy='30' r='12'/%3E%3Ccircle cx='58' cy='22' r='12'/%3E%3Ccircle cx='74' cy='30' r='12'/%3E%3Ccircle cx='90' cy='42' r='11'/%3E%3Ccircle cx='50' cy='42' r='12'/%3E%3Ccircle cx='68' cy='42' r='12'/%3E%3C/g%3E%3Cg fill='%23f2c14e'%3E%3Ccircle cx='40' cy='32' r='3'/%3E%3Ccircle cx='58' cy='26' r='3'/%3E%3Ccircle cx='75' cy='34' r='3'/%3E%3Ccircle cx='51' cy='43' r='3'/%3E%3Ccircle cx='68' cy='45' r='3'/%3E%3Ccircle cx='29' cy='44' r='3'/%3E%3Ccircle cx='89' cy='45' r='3'/%3E%3C/g%3E%3Cpath d='M18 52H102L92 142H28Z' fill='%23fff6e0'/%3E%3Cpath d='M18 52H34L41 142H28Z M52 52H68L66 142H54Z M86 52H102L92 142H79Z' fill='%23d8384b'/%3E%3Cpath d='M18 52H102L92 142H28Z' fill='none' stroke='%234a0d18' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* ---- The scene ---------------------------------------------------------- */
+
+::selection {
+  background-color: color-mix(in srgb, var(--c-primary) 35%, transparent);
+  color: var(--c-bright-fg);
+}
+
+/* The page shows through the file list, so the theater goes on body: the
+   seats or the ropes standing on the footer, and the wall behind them. */
+html[data-appearance] body {
+  background:
+    var(--ci-front) center bottom 26px / var(--ci-front-size) repeat-x fixed,
+    var(--ci-wall) center top / var(--ci-wall-size) fixed var(--c-bg);
+}
+
+/* ---- The frame ---------------------------------------------------------- */
+
+/* The curtain: folds of light and shade over the frame's own color
+   (--c-chrome), which stays under them. They line up from the rail to the
+   title bar. */
+[data-slot="title-bar"] {
+  background-image: var(--ci-fold);
+  background-size: 32px 100%;
+}
+/* A tub of popcorn in the rail's empty stretch, above its bottom buttons. */
+[data-slot="workspace-rail"] {
+  background-image: var(--ci-popcorn), var(--ci-fold);
+  background-position:
+    center bottom 168px,
+    left top;
+  background-size:
+    44px 55px,
+    32px 100%;
+  background-repeat: no-repeat, repeat;
+}
+
+/* The palette is redefined inside the bars, so their icons, fields, hover
+   states and the selected workspace's marker follow without touching each
+   element. */
+html[data-appearance="dark"]
+  :is([data-slot="workspace-rail"], [data-slot="title-bar"]) {
+  --c-bg: #5a0f1b;
+  --c-surface: #3d0911;
+  --c-overlay: #4a0c15;
+  --c-hover: #762130;
+  --c-border: #80303d;
+  --c-border-strong: #a8636c;
+  --c-muted: #ecd6c4;
+  --c-secondary-fg: #f6e6d6;
+  --c-fg: #fff4e4;
+  --c-bright-fg: #ffffff;
+  --c-primary: #f0c971;
+}
+html[data-appearance="light"]
+  :is([data-slot="workspace-rail"], [data-slot="title-bar"]) {
+  --c-bg: #8a1c30;
+  --c-surface: #6d1324;
+  --c-overlay: #7a172a;
+  --c-hover: #a43c4f;
+  --c-border: #ad4f60;
+  --c-border-strong: #cc8792;
+  --c-muted: #f8e4d6;
+  --c-secondary-fg: #fcefe4;
+  --c-fg: #fff8ec;
+  --c-bright-fg: #ffffff;
+  --c-primary: #ffd98a;
+  /* The heart and the stars of a phone's filters, which sit on it. */
+  --c-error: #ffc9c2;
+  --c-warn: #ffd98a;
+}
+
+/* The panel, rimmed in brass. */
+[data-slot="content-panel"] {
+  border: 2px solid var(--ci-brass);
+}
+
+/* A row of marquee bulbs under the filters. */
+[data-slot="filter-bar"] {
+  padding-bottom: 14px;
+  background-image: radial-gradient(
+    circle at center,
+    var(--ci-bulb) 0 2px,
+    var(--ci-bulb-glow) 2.6px,
+    transparent 5px
+  );
+  background-position: left bottom;
+  background-size: 16px 10px;
+  background-repeat: repeat-x;
+  border-bottom-color: var(--ci-brass);
+}
+
+/* ---- Files -------------------------------------------------------------- */
+
+[data-slot="media-card"] {
+  border-radius: 6px;
+  /* A filter, not box-shadow: the focus ring is a box-shadow. */
+  filter: drop-shadow(0 3px 7px rgb(0 0 0 / 0.3));
+}
+
+/* Rows have no fill of their own: one keeps their text apart from the seats
+   and the wallpaper. A selected one shows it with its background, so it is
+   left to the app. */
+:is([data-slot="media-row"], [data-slot="folder-row"]):not([data-selected]) {
+  background-color: color-mix(in srgb, var(--c-surface) 90%, transparent);
+}
+:is([data-slot="media-row"], [data-slot="folder-row"]):not(
+    [data-selected]
+  ):hover {
+  background-color: var(--c-overlay);
+}
+
+/* Footer, player bar and full-size windows: a brass rule across the top. */
+[data-slot="status-bar"],
+[data-slot="audio-player-bar"] {
+  border-top: 1px solid var(--ci-brass);
+}
+[data-slot="modal-panel"]:not(:fullscreen) {
+  border: 1px solid var(--ci-brass);
+}
+
+/* ---- On a phone --------------------------------------------------------- */
+
+/* A paired phone's page fills the list's panel with --c-bg at 80%, which
+   leaves the scene a pale ghost of the desktop's. The panel is cleared, and
+   the strips that lie on it are painted instead, so their text stays
+   readable.
+
+   Not public API: data-panel, which only the phone's page has, and the roles
+   and utility classes inside it. Without them the scene is just paler. */
+[data-panel][data-slot="content-panel"] {
+  background-color: transparent;
+}
+[data-panel] > :has(> [data-slot="filter-bar"]),
+[data-panel] [role="row"]:has(> [role="columnheader"]),
+[data-panel] > [data-slot="status-bar"],
+[data-panel] > [data-slot="audio-player-bar"] {
+  background-color: var(--c-bg);
+}
+/* The message of an empty list, straight on the scene. */
+[data-panel][data-slot="content-panel"] p[class~="text-center"] {
+  color: var(--c-fg);
+}
