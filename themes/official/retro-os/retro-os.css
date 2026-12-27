@@ -1,0 +1,384 @@
+/*
+ * @name Retro OS
+ * @author Zabuton
+ * @description A beveled 1990s desktop
+ *
+ * A Meguri CSS theme.
+ *
+ * A desktop computer of the 1990s: gray panels and buttons with beveled
+ * edges, square corners, a gradient title bar and pixel icons on a plain
+ * desktop. Teal in the light variant, a violet night shift in the dark one.
+ * Picked by the app's light / dark switch through html[data-appearance].
+ *
+ * Mostly the public API described in Meguri's docs/theming.md. The corner
+ * radius variables, the buttons, the rail's tiles, the floating buttons and
+ * the menus are not part of it, nor is most of what squares off a paired
+ * phone's page; the rules for them say so and may need updating when the
+ * app's markup changes.
+ *
+ * To use it, put this file in the themes folder and pick "Retro OS" in the
+ * Settings > General > Theme list ("Open themes folder" below it shows where
+ * the folder is).
+ */
+
+/* ---- Palette: dark ---------------------------------------------------------- */
+
+html[data-appearance="dark"] {
+  --c-bg: #2b2a40;
+  --c-surface: #353450;
+  --c-overlay: #45446a;
+  --c-hover: #504f78;
+  --c-border: #5b5a86;
+  --c-border-strong: #8f8dbf;
+
+  --c-muted: #b4b2d6;
+  --c-secondary-fg: #cccae6;
+  --c-fg: #ecebfa;
+  --c-bright-fg: #ffffff;
+  --c-highlight: #ffffff;
+
+  --c-primary: #7fe0d4;
+  --c-info: #8fc7ff;
+  --c-accent2: #ffb0dc;
+  --c-success: #8fe0a0;
+  --c-warn: #ffd070;
+  --c-error: #ff9c9c;
+  --c-secondary-accent: #c9b0ff;
+  --c-special: #ffb0dc;
+
+  --c-chrome: #2b2a40;
+
+  /* The two edges of a bevel: lit from the top left. */
+  --ro-light: #7a78b0;
+  --ro-dark: #121120;
+  --ro-face: #3a3958;
+  --ro-field: #1b1a2b;
+  --ro-field-fg: #ecebfa;
+  --ro-field-muted: #b4b2d6;
+  --ro-panel: #2b2a40;
+  --ro-line: #5b5a86;
+  --ro-accent: #7fe0d4;
+  --ro-warn: #ffd070;
+  --ro-title: linear-gradient(90deg, #3a1f78, #7a3f9e);
+  --ro-desktop: #1d1636;
+  --ro-icons: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='40' viewBox='0 0 180 40'%3E%3Cg shape-rendering='crispEdges'%3E%3Crect x='6' y='2' width='28' height='2' fill='%23000000'/%3E%3Crect x='4' y='4' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='4' width='26' height='2' fill='%23dcdbee'/%3E%3Crect x='32' y='4' width='2' height='2' fill='%23a9a8c4'/%3E%3Crect x='34' y='4' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='6' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='6' width='2' height='2' fill='%23dcdbee'/%3E%3Crect x='8' y='6' width='24' height='2' fill='%236a6990'/%3E%3Crect x='32' y='6' width='2' height='2' fill='%23a9a8c4'/%3E%3Crect x='34' y='6' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='8' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='8' width='2' height='2' fill='%23dcdbee'/%3E%3Crect x='8' y='8' width='2' height='2' fill='%236a6990'/%3E%3Crect x='10' y='8' width='20' height='2' fill='%231f7f86'/%3E%3Crect x='30' y='8' width='2' height='2' fill='%23dcdbee'/%3E%3Crect x='32' y='8' width='2' height='2' fill='%23a9a8c4'/%3E%3Crect x='34' y='8' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='10' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='10' width='2' height='2' fill='%23dcdbee'/%3E%3Crect x='8' y='10' width='2' height='2' fill='%236a6990'/%3E%3Crect x='10' y='10' width='2' height='2' fill='%231f7f86'/%3E%3Crect x='12' y='10' width='4' height='2' fill='%23dcdbee'/%3E%3Crect x='16' y='10' width='14' height='2' fill='%231f7f86'/%3E%3Crect x='30' y='10' width='2' height='2' fill='%23dcdbee'/%3E%3Crect x='32' y='10' width='2' height='2' fill='%23a9a8c4'/%3E%3Crect x='34' y='10' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='12' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='12' width='2' height='2' fill='%23dcdbee'/%3E%3Crect x='8' y='12' width='2' height='2' fill='%236a6990'/%3E%3Crect x='10' y='12' width='2' height='2' fill='%231f7f86'/%3E%3Crect x='12' y='12' width='2' height='2' fill='%23dcdbee'/%3E%3Crect x='14' y='12' width='16' height='2' fill='%231f7f86'/%3E%3Crect x='30' y='12' width='2' height='2' fill='%23dcdbee'/%3E%3Crect x='32' y='12' width='2' height='2' fill='%23a9a8c4'/%3E%3Crect x='34' y='12' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='14' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='14' width='2' height='2' fill='%23dcdbee'/%3E%3Crect x='8' y='14' width='2' height='2' fill='%236a6990'/%3E%3Crect x='10' y='14' width='20' height='2' fill='%231f7f86'/%3E%3Crect x='30' y='14' width='2' height='2' fill='%23dcdbee'/%3E%3Crect x='32' y='14' width='2' height='2' fill='%23a9a8c4'/%3E%3Crect x='34' y='14' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='16' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='16' width='2' height='2' fill='%23dcdbee'/%3E%3Crect x='8' y='16' width='2' height='2' fill='%236a6990'/%3E%3Crect x='10' y='16' width='20' height='2' fill='%231f7f86'/%3E%3Crect x='30' y='16' width='2' height='2' fill='%23dcdbee'/%3E%3Crect x='32' y='16' width='2' height='2' fill='%23a9a8c4'/%3E%3Crect x='34' y='16' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='18' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='18' width='2' height='2' fill='%23dcdbee'/%3E%3Crect x='8' y='18' width='2' height='2' fill='%236a6990'/%3E%3Crect x='10' y='18' width='20' height='2' fill='%231f7f86'/%3E%3Crect x='30' y='18' width='2' height='2' fill='%23dcdbee'/%3E%3Crect x='32' y='18' width='2' height='2' fill='%23a9a8c4'/%3E%3Crect x='34' y='18' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='20' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='20' width='2' height='2' fill='%23dcdbee'/%3E%3Crect x='8' y='20' width='2' height='2' fill='%236a6990'/%3E%3Crect x='10' y='20' width='20' height='2' fill='%23dcdbee'/%3E%3Crect x='30' y='20' width='2' height='2' fill='%23dcdbee'/%3E%3Crect x='32' y='20' width='2' height='2' fill='%23a9a8c4'/%3E%3Crect x='34' y='20' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='22' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='22' width='2' height='2' fill='%23dcdbee'/%3E%3Crect x='8' y='22' width='20' height='2' fill='%23a9a8c4'/%3E%3Crect x='28' y='22' width='4' height='2' fill='%233fd06a'/%3E%3Crect x='32' y='22' width='2' height='2' fill='%23a9a8c4'/%3E%3Crect x='34' y='22' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='24' width='28' height='2' fill='%23000000'/%3E%3Crect x='10' y='26' width='2' height='2' fill='%23000000'/%3E%3Crect x='12' y='26' width='2' height='2' fill='%23dcdbee'/%3E%3Crect x='14' y='26' width='12' height='2' fill='%23a9a8c4'/%3E%3Crect x='26' y='26' width='2' height='2' fill='%236a6990'/%3E%3Crect x='28' y='26' width='2' height='2' fill='%23000000'/%3E%3Crect x='2' y='28' width='36' height='2' fill='%23000000'/%3E%3Crect x='2' y='30' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='30' width='30' height='2' fill='%23dcdbee'/%3E%3Crect x='34' y='30' width='2' height='2' fill='%236a6990'/%3E%3Crect x='36' y='30' width='2' height='2' fill='%23000000'/%3E%3Crect x='2' y='32' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='32' width='2' height='2' fill='%23dcdbee'/%3E%3Crect x='6' y='32' width='14' height='2' fill='%23a9a8c4'/%3E%3Crect x='20' y='32' width='10' height='2' fill='%23000000'/%3E%3Crect x='30' y='32' width='4' height='2' fill='%23a9a8c4'/%3E%3Crect x='34' y='32' width='2' height='2' fill='%236a6990'/%3E%3Crect x='36' y='32' width='2' height='2' fill='%23000000'/%3E%3Crect x='2' y='34' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='34' width='32' height='2' fill='%236a6990'/%3E%3Crect x='36' y='34' width='2' height='2' fill='%23000000'/%3E%3Crect x='2' y='36' width='36' height='2' fill='%23000000'/%3E%3Crect x='76' y='6' width='12' height='2' fill='%23000000'/%3E%3Crect x='74' y='8' width='2' height='2' fill='%23000000'/%3E%3Crect x='76' y='8' width='12' height='2' fill='%23fff3b0'/%3E%3Crect x='88' y='8' width='2' height='2' fill='%23000000'/%3E%3Crect x='72' y='10' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='10' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='76' y='10' width='12' height='2' fill='%23d9a93c'/%3E%3Crect x='88' y='10' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='90' y='10' width='16' height='2' fill='%23000000'/%3E%3Crect x='72' y='12' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='12' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='76' y='12' width='14' height='2' fill='%23d9a93c'/%3E%3Crect x='90' y='12' width='14' height='2' fill='%23fff3b0'/%3E%3Crect x='104' y='12' width='2' height='2' fill='%238f6a1c'/%3E%3Crect x='106' y='12' width='2' height='2' fill='%23000000'/%3E%3Crect x='72' y='14' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='14' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='76' y='14' width='28' height='2' fill='%23d9a93c'/%3E%3Crect x='104' y='14' width='2' height='2' fill='%238f6a1c'/%3E%3Crect x='106' y='14' width='2' height='2' fill='%23000000'/%3E%3Crect x='72' y='16' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='16' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='76' y='16' width='28' height='2' fill='%23d9a93c'/%3E%3Crect x='104' y='16' width='2' height='2' fill='%238f6a1c'/%3E%3Crect x='106' y='16' width='2' height='2' fill='%23000000'/%3E%3Crect x='72' y='18' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='18' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='76' y='18' width='28' height='2' fill='%23d9a93c'/%3E%3Crect x='104' y='18' width='2' height='2' fill='%238f6a1c'/%3E%3Crect x='106' y='18' width='2' height='2' fill='%23000000'/%3E%3Crect x='72' y='20' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='20' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='76' y='20' width='28' height='2' fill='%23d9a93c'/%3E%3Crect x='104' y='20' width='2' height='2' fill='%238f6a1c'/%3E%3Crect x='106' y='20' width='2' height='2' fill='%23000000'/%3E%3Crect x='72' y='22' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='22' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='76' y='22' width='28' height='2' fill='%23d9a93c'/%3E%3Crect x='104' y='22' width='2' height='2' fill='%238f6a1c'/%3E%3Crect x='106' y='22' width='2' height='2' fill='%23000000'/%3E%3Crect x='72' y='24' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='24' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='76' y='24' width='28' height='2' fill='%23d9a93c'/%3E%3Crect x='104' y='24' width='2' height='2' fill='%238f6a1c'/%3E%3Crect x='106' y='24' width='2' height='2' fill='%23000000'/%3E%3Crect x='72' y='26' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='26' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='76' y='26' width='28' height='2' fill='%23d9a93c'/%3E%3Crect x='104' y='26' width='2' height='2' fill='%238f6a1c'/%3E%3Crect x='106' y='26' width='2' height='2' fill='%23000000'/%3E%3Crect x='72' y='28' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='28' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='76' y='28' width='28' height='2' fill='%23d9a93c'/%3E%3Crect x='104' y='28' width='2' height='2' fill='%238f6a1c'/%3E%3Crect x='106' y='28' width='2' height='2' fill='%23000000'/%3E%3Crect x='72' y='30' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='30' width='32' height='2' fill='%238f6a1c'/%3E%3Crect x='106' y='30' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='32' width='32' height='2' fill='%23000000'/%3E%3Crect x='142' y='4' width='36' height='2' fill='%23101010'/%3E%3Crect x='142' y='6' width='2' height='2' fill='%23101010'/%3E%3Crect x='144' y='6' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='146' y='6' width='2' height='2' fill='%23101010'/%3E%3Crect x='148' y='6' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='150' y='6' width='2' height='2' fill='%23101010'/%3E%3Crect x='152' y='6' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='154' y='6' width='2' height='2' fill='%23101010'/%3E%3Crect x='156' y='6' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='158' y='6' width='2' height='2' fill='%23101010'/%3E%3Crect x='160' y='6' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='162' y='6' width='2' height='2' fill='%23101010'/%3E%3Crect x='164' y='6' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='166' y='6' width='2' height='2' fill='%23101010'/%3E%3Crect x='168' y='6' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='170' y='6' width='2' height='2' fill='%23101010'/%3E%3Crect x='172' y='6' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='174' y='6' width='4' height='2' fill='%23101010'/%3E%3Crect x='142' y='8' width='36' height='2' fill='%23101010'/%3E%3Crect x='142' y='10' width='2' height='2' fill='%23101010'/%3E%3Crect x='144' y='10' width='14' height='2' fill='%2369b4ec'/%3E%3Crect x='158' y='10' width='2' height='2' fill='%23101010'/%3E%3Crect x='160' y='10' width='16' height='2' fill='%2369b4ec'/%3E%3Crect x='176' y='10' width='2' height='2' fill='%23101010'/%3E%3Crect x='142' y='12' width='2' height='2' fill='%23101010'/%3E%3Crect x='144' y='12' width='10' height='2' fill='%2369b4ec'/%3E%3Crect x='154' y='12' width='2' height='2' fill='%23ffe45c'/%3E%3Crect x='156' y='12' width='2' height='2' fill='%2369b4ec'/%3E%3Crect x='158' y='12' width='2' height='2' fill='%23101010'/%3E%3Crect x='160' y='12' width='16' height='2' fill='%2369b4ec'/%3E%3Crect x='176' y='12' width='2' height='2' fill='%23101010'/%3E%3Crect x='142' y='14' width='2' height='2' fill='%23101010'/%3E%3Crect x='144' y='14' width='8' height='2' fill='%2369b4ec'/%3E%3Crect x='152' y='14' width='6' height='2' fill='%23ffe45c'/%3E%3Crect x='158' y='14' width='2' height='2' fill='%23101010'/%3E%3Crect x='160' y='14' width='4' height='2' fill='%2369b4ec'/%3E%3Crect x='164' y='14' width='4' height='2' fill='%23e2574c'/%3E%3Crect x='168' y='14' width='8' height='2' fill='%2369b4ec'/%3E%3Crect x='176' y='14' width='2' height='2' fill='%23101010'/%3E%3Crect x='142' y='16' width='2' height='2' fill='%23101010'/%3E%3Crect x='144' y='16' width='4' height='2' fill='%2369b4ec'/%3E%3Crect x='148' y='16' width='2' height='2' fill='%232f9a4a'/%3E%3Crect x='150' y='16' width='4' height='2' fill='%2369b4ec'/%3E%3Crect x='154' y='16' width='2' height='2' fill='%23ffe45c'/%3E%3Crect x='156' y='16' width='2' height='2' fill='%2369b4ec'/%3E%3Crect x='158' y='16' width='2' height='2' fill='%23101010'/%3E%3Crect x='160' y='16' width='2' height='2' fill='%2369b4ec'/%3E%3Crect x='162' y='16' width='8' height='2' fill='%23e2574c'/%3E%3Crect x='170' y='16' width='6' height='2' fill='%2369b4ec'/%3E%3Crect x='176' y='16' width='2' height='2' fill='%23101010'/%3E%3Crect x='142' y='18' width='2' height='2' fill='%23101010'/%3E%3Crect x='144' y='18' width='2' height='2' fill='%2369b4ec'/%3E%3Crect x='146' y='18' width='6' height='2' fill='%232f9a4a'/%3E%3Crect x='152' y='18' width='6' height='2' fill='%2369b4ec'/%3E%3Crect x='158' y='18' width='2' height='2' fill='%23101010'/%3E%3Crect x='160' y='18' width='2' height='2' fill='%2369b4ec'/%3E%3Crect x='162' y='18' width='8' height='2' fill='%23e2574c'/%3E%3Crect x='170' y='18' width='6' height='2' fill='%2369b4ec'/%3E%3Crect x='176' y='18' width='2' height='2' fill='%23101010'/%3E%3Crect x='142' y='20' width='2' height='2' fill='%23101010'/%3E%3Crect x='144' y='20' width='10' height='2' fill='%232f9a4a'/%3E%3Crect x='154' y='20' width='4' height='2' fill='%2369b4ec'/%3E%3Crect x='158' y='20' width='2' height='2' fill='%23101010'/%3E%3Crect x='160' y='20' width='4' height='2' fill='%2369b4ec'/%3E%3Crect x='164' y='20' width='4' height='2' fill='%23e2574c'/%3E%3Crect x='168' y='20' width='8' height='2' fill='%2369b4ec'/%3E%3Crect x='176' y='20' width='2' height='2' fill='%23101010'/%3E%3Crect x='142' y='22' width='2' height='2' fill='%23101010'/%3E%3Crect x='144' y='22' width='14' height='2' fill='%232f9a4a'/%3E%3Crect x='158' y='22' width='2' height='2' fill='%23101010'/%3E%3Crect x='160' y='22' width='16' height='2' fill='%2369b4ec'/%3E%3Crect x='176' y='22' width='2' height='2' fill='%23101010'/%3E%3Crect x='142' y='24' width='36' height='2' fill='%23101010'/%3E%3Crect x='142' y='26' width='2' height='2' fill='%23101010'/%3E%3Crect x='144' y='26' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='146' y='26' width='2' height='2' fill='%23101010'/%3E%3Crect x='148' y='26' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='150' y='26' width='2' height='2' fill='%23101010'/%3E%3Crect x='152' y='26' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='154' y='26' width='2' height='2' fill='%23101010'/%3E%3Crect x='156' y='26' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='158' y='26' width='2' height='2' fill='%23101010'/%3E%3Crect x='160' y='26' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='162' y='26' width='2' height='2' fill='%23101010'/%3E%3Crect x='164' y='26' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='166' y='26' width='2' height='2' fill='%23101010'/%3E%3Crect x='168' y='26' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='170' y='26' width='2' height='2' fill='%23101010'/%3E%3Crect x='172' y='26' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='174' y='26' width='4' height='2' fill='%23101010'/%3E%3Crect x='142' y='28' width='36' height='2' fill='%23101010'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---- Palette: light --------------------------------------------------------- */
+
+html[data-appearance="light"] {
+  --c-bg: #c0c0c0;
+  --c-surface: #d2d0cc;
+  --c-overlay: #a6a6a6;
+  --c-hover: #a3a3a3;
+  --c-border: #808080;
+  --c-border-strong: #555555;
+
+  --c-muted: #484848;
+  --c-secondary-fg: #333333;
+  --c-fg: #000000;
+  --c-bright-fg: #000000;
+  --c-highlight: #000000;
+
+  --c-primary: #000080;
+  --c-info: #00458c;
+  --c-accent2: #6b3f00;
+  --c-success: #00520f;
+  --c-warn: #6b3f00;
+  --c-error: #9c0000;
+  --c-secondary-accent: #6a006a;
+  --c-special: #6a006a;
+
+  --c-chrome: #c0c0c0;
+
+  /* The two edges of a bevel: lit from the top left. */
+  --ro-light: #ffffff;
+  --ro-dark: #6a6a6a;
+  --ro-face: #c9c7c3;
+  --ro-field: #ffffff;
+  --ro-field-fg: #000000;
+  --ro-field-muted: #484848;
+  --ro-panel: #c0c0c0;
+  --ro-line: #808080;
+  --ro-accent: #000080;
+  --ro-warn: #6b3f00;
+  --ro-title: linear-gradient(90deg, #000080, #1266b4);
+  --ro-desktop: #008080;
+  --ro-icons: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='40' viewBox='0 0 180 40'%3E%3Cg shape-rendering='crispEdges'%3E%3Crect x='6' y='2' width='28' height='2' fill='%23000000'/%3E%3Crect x='4' y='4' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='4' width='26' height='2' fill='%23ffffff'/%3E%3Crect x='32' y='4' width='2' height='2' fill='%23c0c0c0'/%3E%3Crect x='34' y='4' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='6' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='6' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='8' y='6' width='24' height='2' fill='%23808080'/%3E%3Crect x='32' y='6' width='2' height='2' fill='%23c0c0c0'/%3E%3Crect x='34' y='6' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='8' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='8' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='8' y='8' width='2' height='2' fill='%23808080'/%3E%3Crect x='10' y='8' width='20' height='2' fill='%23008c94'/%3E%3Crect x='30' y='8' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='32' y='8' width='2' height='2' fill='%23c0c0c0'/%3E%3Crect x='34' y='8' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='10' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='10' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='8' y='10' width='2' height='2' fill='%23808080'/%3E%3Crect x='10' y='10' width='2' height='2' fill='%23008c94'/%3E%3Crect x='12' y='10' width='4' height='2' fill='%23ffffff'/%3E%3Crect x='16' y='10' width='14' height='2' fill='%23008c94'/%3E%3Crect x='30' y='10' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='32' y='10' width='2' height='2' fill='%23c0c0c0'/%3E%3Crect x='34' y='10' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='12' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='12' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='8' y='12' width='2' height='2' fill='%23808080'/%3E%3Crect x='10' y='12' width='2' height='2' fill='%23008c94'/%3E%3Crect x='12' y='12' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='14' y='12' width='16' height='2' fill='%23008c94'/%3E%3Crect x='30' y='12' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='32' y='12' width='2' height='2' fill='%23c0c0c0'/%3E%3Crect x='34' y='12' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='14' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='14' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='8' y='14' width='2' height='2' fill='%23808080'/%3E%3Crect x='10' y='14' width='20' height='2' fill='%23008c94'/%3E%3Crect x='30' y='14' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='32' y='14' width='2' height='2' fill='%23c0c0c0'/%3E%3Crect x='34' y='14' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='16' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='16' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='8' y='16' width='2' height='2' fill='%23808080'/%3E%3Crect x='10' y='16' width='20' height='2' fill='%23008c94'/%3E%3Crect x='30' y='16' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='32' y='16' width='2' height='2' fill='%23c0c0c0'/%3E%3Crect x='34' y='16' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='18' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='18' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='8' y='18' width='2' height='2' fill='%23808080'/%3E%3Crect x='10' y='18' width='20' height='2' fill='%23008c94'/%3E%3Crect x='30' y='18' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='32' y='18' width='2' height='2' fill='%23c0c0c0'/%3E%3Crect x='34' y='18' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='20' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='20' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='8' y='20' width='2' height='2' fill='%23808080'/%3E%3Crect x='10' y='20' width='20' height='2' fill='%23ffffff'/%3E%3Crect x='30' y='20' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='32' y='20' width='2' height='2' fill='%23c0c0c0'/%3E%3Crect x='34' y='20' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='22' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='22' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='8' y='22' width='20' height='2' fill='%23c0c0c0'/%3E%3Crect x='28' y='22' width='4' height='2' fill='%233fd06a'/%3E%3Crect x='32' y='22' width='2' height='2' fill='%23c0c0c0'/%3E%3Crect x='34' y='22' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='24' width='28' height='2' fill='%23000000'/%3E%3Crect x='10' y='26' width='2' height='2' fill='%23000000'/%3E%3Crect x='12' y='26' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='14' y='26' width='12' height='2' fill='%23c0c0c0'/%3E%3Crect x='26' y='26' width='2' height='2' fill='%23808080'/%3E%3Crect x='28' y='26' width='2' height='2' fill='%23000000'/%3E%3Crect x='2' y='28' width='36' height='2' fill='%23000000'/%3E%3Crect x='2' y='30' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='30' width='30' height='2' fill='%23ffffff'/%3E%3Crect x='34' y='30' width='2' height='2' fill='%23808080'/%3E%3Crect x='36' y='30' width='2' height='2' fill='%23000000'/%3E%3Crect x='2' y='32' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='32' width='2' height='2' fill='%23ffffff'/%3E%3Crect x='6' y='32' width='14' height='2' fill='%23c0c0c0'/%3E%3Crect x='20' y='32' width='10' height='2' fill='%23000000'/%3E%3Crect x='30' y='32' width='4' height='2' fill='%23c0c0c0'/%3E%3Crect x='34' y='32' width='2' height='2' fill='%23808080'/%3E%3Crect x='36' y='32' width='2' height='2' fill='%23000000'/%3E%3Crect x='2' y='34' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='34' width='32' height='2' fill='%23808080'/%3E%3Crect x='36' y='34' width='2' height='2' fill='%23000000'/%3E%3Crect x='2' y='36' width='36' height='2' fill='%23000000'/%3E%3Crect x='76' y='6' width='12' height='2' fill='%23000000'/%3E%3Crect x='74' y='8' width='2' height='2' fill='%23000000'/%3E%3Crect x='76' y='8' width='12' height='2' fill='%23fff3b0'/%3E%3Crect x='88' y='8' width='2' height='2' fill='%23000000'/%3E%3Crect x='72' y='10' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='10' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='76' y='10' width='12' height='2' fill='%23f2c84b'/%3E%3Crect x='88' y='10' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='90' y='10' width='16' height='2' fill='%23000000'/%3E%3Crect x='72' y='12' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='12' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='76' y='12' width='14' height='2' fill='%23f2c84b'/%3E%3Crect x='90' y='12' width='14' height='2' fill='%23fff3b0'/%3E%3Crect x='104' y='12' width='2' height='2' fill='%23a87c14'/%3E%3Crect x='106' y='12' width='2' height='2' fill='%23000000'/%3E%3Crect x='72' y='14' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='14' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='76' y='14' width='28' height='2' fill='%23f2c84b'/%3E%3Crect x='104' y='14' width='2' height='2' fill='%23a87c14'/%3E%3Crect x='106' y='14' width='2' height='2' fill='%23000000'/%3E%3Crect x='72' y='16' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='16' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='76' y='16' width='28' height='2' fill='%23f2c84b'/%3E%3Crect x='104' y='16' width='2' height='2' fill='%23a87c14'/%3E%3Crect x='106' y='16' width='2' height='2' fill='%23000000'/%3E%3Crect x='72' y='18' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='18' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='76' y='18' width='28' height='2' fill='%23f2c84b'/%3E%3Crect x='104' y='18' width='2' height='2' fill='%23a87c14'/%3E%3Crect x='106' y='18' width='2' height='2' fill='%23000000'/%3E%3Crect x='72' y='20' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='20' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='76' y='20' width='28' height='2' fill='%23f2c84b'/%3E%3Crect x='104' y='20' width='2' height='2' fill='%23a87c14'/%3E%3Crect x='106' y='20' width='2' height='2' fill='%23000000'/%3E%3Crect x='72' y='22' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='22' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='76' y='22' width='28' height='2' fill='%23f2c84b'/%3E%3Crect x='104' y='22' width='2' height='2' fill='%23a87c14'/%3E%3Crect x='106' y='22' width='2' height='2' fill='%23000000'/%3E%3Crect x='72' y='24' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='24' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='76' y='24' width='28' height='2' fill='%23f2c84b'/%3E%3Crect x='104' y='24' width='2' height='2' fill='%23a87c14'/%3E%3Crect x='106' y='24' width='2' height='2' fill='%23000000'/%3E%3Crect x='72' y='26' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='26' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='76' y='26' width='28' height='2' fill='%23f2c84b'/%3E%3Crect x='104' y='26' width='2' height='2' fill='%23a87c14'/%3E%3Crect x='106' y='26' width='2' height='2' fill='%23000000'/%3E%3Crect x='72' y='28' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='28' width='2' height='2' fill='%23fff3b0'/%3E%3Crect x='76' y='28' width='28' height='2' fill='%23f2c84b'/%3E%3Crect x='104' y='28' width='2' height='2' fill='%23a87c14'/%3E%3Crect x='106' y='28' width='2' height='2' fill='%23000000'/%3E%3Crect x='72' y='30' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='30' width='32' height='2' fill='%23a87c14'/%3E%3Crect x='106' y='30' width='2' height='2' fill='%23000000'/%3E%3Crect x='74' y='32' width='32' height='2' fill='%23000000'/%3E%3Crect x='142' y='4' width='36' height='2' fill='%23101010'/%3E%3Crect x='142' y='6' width='2' height='2' fill='%23101010'/%3E%3Crect x='144' y='6' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='146' y='6' width='2' height='2' fill='%23101010'/%3E%3Crect x='148' y='6' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='150' y='6' width='2' height='2' fill='%23101010'/%3E%3Crect x='152' y='6' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='154' y='6' width='2' height='2' fill='%23101010'/%3E%3Crect x='156' y='6' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='158' y='6' width='2' height='2' fill='%23101010'/%3E%3Crect x='160' y='6' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='162' y='6' width='2' height='2' fill='%23101010'/%3E%3Crect x='164' y='6' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='166' y='6' width='2' height='2' fill='%23101010'/%3E%3Crect x='168' y='6' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='170' y='6' width='2' height='2' fill='%23101010'/%3E%3Crect x='172' y='6' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='174' y='6' width='4' height='2' fill='%23101010'/%3E%3Crect x='142' y='8' width='36' height='2' fill='%23101010'/%3E%3Crect x='142' y='10' width='2' height='2' fill='%23101010'/%3E%3Crect x='144' y='10' width='14' height='2' fill='%2369b4ec'/%3E%3Crect x='158' y='10' width='2' height='2' fill='%23101010'/%3E%3Crect x='160' y='10' width='16' height='2' fill='%2369b4ec'/%3E%3Crect x='176' y='10' width='2' height='2' fill='%23101010'/%3E%3Crect x='142' y='12' width='2' height='2' fill='%23101010'/%3E%3Crect x='144' y='12' width='10' height='2' fill='%2369b4ec'/%3E%3Crect x='154' y='12' width='2' height='2' fill='%23ffe45c'/%3E%3Crect x='156' y='12' width='2' height='2' fill='%2369b4ec'/%3E%3Crect x='158' y='12' width='2' height='2' fill='%23101010'/%3E%3Crect x='160' y='12' width='16' height='2' fill='%2369b4ec'/%3E%3Crect x='176' y='12' width='2' height='2' fill='%23101010'/%3E%3Crect x='142' y='14' width='2' height='2' fill='%23101010'/%3E%3Crect x='144' y='14' width='8' height='2' fill='%2369b4ec'/%3E%3Crect x='152' y='14' width='6' height='2' fill='%23ffe45c'/%3E%3Crect x='158' y='14' width='2' height='2' fill='%23101010'/%3E%3Crect x='160' y='14' width='4' height='2' fill='%2369b4ec'/%3E%3Crect x='164' y='14' width='4' height='2' fill='%23e2574c'/%3E%3Crect x='168' y='14' width='8' height='2' fill='%2369b4ec'/%3E%3Crect x='176' y='14' width='2' height='2' fill='%23101010'/%3E%3Crect x='142' y='16' width='2' height='2' fill='%23101010'/%3E%3Crect x='144' y='16' width='4' height='2' fill='%2369b4ec'/%3E%3Crect x='148' y='16' width='2' height='2' fill='%232f9a4a'/%3E%3Crect x='150' y='16' width='4' height='2' fill='%2369b4ec'/%3E%3Crect x='154' y='16' width='2' height='2' fill='%23ffe45c'/%3E%3Crect x='156' y='16' width='2' height='2' fill='%2369b4ec'/%3E%3Crect x='158' y='16' width='2' height='2' fill='%23101010'/%3E%3Crect x='160' y='16' width='2' height='2' fill='%2369b4ec'/%3E%3Crect x='162' y='16' width='8' height='2' fill='%23e2574c'/%3E%3Crect x='170' y='16' width='6' height='2' fill='%2369b4ec'/%3E%3Crect x='176' y='16' width='2' height='2' fill='%23101010'/%3E%3Crect x='142' y='18' width='2' height='2' fill='%23101010'/%3E%3Crect x='144' y='18' width='2' height='2' fill='%2369b4ec'/%3E%3Crect x='146' y='18' width='6' height='2' fill='%232f9a4a'/%3E%3Crect x='152' y='18' width='6' height='2' fill='%2369b4ec'/%3E%3Crect x='158' y='18' width='2' height='2' fill='%23101010'/%3E%3Crect x='160' y='18' width='2' height='2' fill='%2369b4ec'/%3E%3Crect x='162' y='18' width='8' height='2' fill='%23e2574c'/%3E%3Crect x='170' y='18' width='6' height='2' fill='%2369b4ec'/%3E%3Crect x='176' y='18' width='2' height='2' fill='%23101010'/%3E%3Crect x='142' y='20' width='2' height='2' fill='%23101010'/%3E%3Crect x='144' y='20' width='10' height='2' fill='%232f9a4a'/%3E%3Crect x='154' y='20' width='4' height='2' fill='%2369b4ec'/%3E%3Crect x='158' y='20' width='2' height='2' fill='%23101010'/%3E%3Crect x='160' y='20' width='4' height='2' fill='%2369b4ec'/%3E%3Crect x='164' y='20' width='4' height='2' fill='%23e2574c'/%3E%3Crect x='168' y='20' width='8' height='2' fill='%2369b4ec'/%3E%3Crect x='176' y='20' width='2' height='2' fill='%23101010'/%3E%3Crect x='142' y='22' width='2' height='2' fill='%23101010'/%3E%3Crect x='144' y='22' width='14' height='2' fill='%232f9a4a'/%3E%3Crect x='158' y='22' width='2' height='2' fill='%23101010'/%3E%3Crect x='160' y='22' width='16' height='2' fill='%2369b4ec'/%3E%3Crect x='176' y='22' width='2' height='2' fill='%23101010'/%3E%3Crect x='142' y='24' width='36' height='2' fill='%23101010'/%3E%3Crect x='142' y='26' width='2' height='2' fill='%23101010'/%3E%3Crect x='144' y='26' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='146' y='26' width='2' height='2' fill='%23101010'/%3E%3Crect x='148' y='26' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='150' y='26' width='2' height='2' fill='%23101010'/%3E%3Crect x='152' y='26' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='154' y='26' width='2' height='2' fill='%23101010'/%3E%3Crect x='156' y='26' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='158' y='26' width='2' height='2' fill='%23101010'/%3E%3Crect x='160' y='26' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='162' y='26' width='2' height='2' fill='%23101010'/%3E%3Crect x='164' y='26' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='166' y='26' width='2' height='2' fill='%23101010'/%3E%3Crect x='168' y='26' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='170' y='26' width='2' height='2' fill='%23101010'/%3E%3Crect x='172' y='26' width='2' height='2' fill='%23f4f4f4'/%3E%3Crect x='174' y='26' width='4' height='2' fill='%23101010'/%3E%3Crect x='142' y='28' width='36' height='2' fill='%23101010'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---- The desktop -------------------------------------------------------- */
+
+::selection {
+  background-color: var(--c-primary);
+  color: var(--c-bg);
+}
+
+html[data-appearance] {
+  /* A raised edge and a sunken one, as border colors: top, right, bottom,
+     left. */
+  --ro-raised: var(--ro-light) var(--ro-dark) var(--ro-dark) var(--ro-light);
+  --ro-sunken: var(--ro-dark) var(--ro-light) var(--ro-light) var(--ro-dark);
+
+  /* Square corners everywhere. Not public API: these are the app's own
+     radius scale. If it changes, the corners round again. */
+  --radius-panel: 0;
+  --radius-window: 0;
+  --radius-card: 0;
+  --radius-control: 0;
+  --radius-item: 0;
+}
+
+/* The page shows through the file list: a plain desktop, with a few icons
+   in the bottom left corner. */
+html[data-appearance] body {
+  background: var(--ro-icons) left 88px bottom 56px / 180px 40px no-repeat
+    fixed var(--ro-desktop);
+}
+
+/* The message of an empty list is drawn straight on the desktop. Not public
+   API: picked by its utility classes. */
+[data-slot="content-panel"]
+  [class~="h-full"][class~="text-center"][class~="text-muted"] {
+  color: #ffffff;
+}
+
+/* ---- The windows -------------------------------------------------------- */
+
+/* The title bar. The palette is redefined inside it, so the path and the
+   window buttons turn white on it; the framed buttons get theirs back
+   below. */
+[data-slot="title-bar"] {
+  background-image: var(--ro-title);
+}
+html[data-appearance="dark"] [data-slot="title-bar"] {
+  --c-bg: #4a2a86;
+  --c-hover: #6a4aa6;
+  --c-border: #7a5cb4;
+  --c-border-strong: #a78fd6;
+  --c-muted: #ddd2f5;
+  --c-secondary-fg: #ece5fa;
+  --c-fg: #ffffff;
+  --c-bright-fg: #ffffff;
+  --c-primary: #ffffff;
+}
+html[data-appearance="light"] [data-slot="title-bar"] {
+  --c-bg: #000080;
+  --c-hover: #2a4aa8;
+  --c-border: #7088c8;
+  --c-border-strong: #a0b2e0;
+  --c-muted: #d5def5;
+  --c-secondary-fg: #e8edfa;
+  --c-fg: #ffffff;
+  --c-bright-fg: #ffffff;
+  --c-primary: #ffffff;
+}
+
+/* The list is set into its window, the bars around it stand out. */
+[data-slot="content-panel"] {
+  border: 2px solid;
+  border-color: var(--ro-sunken);
+}
+[data-slot="filter-bar"],
+[data-slot="audio-player-bar"],
+[data-slot="status-bar"] {
+  border-top: 2px solid var(--ro-light);
+}
+[data-slot="filter-bar"] {
+  border-bottom: 2px solid var(--ro-dark);
+}
+[data-slot="modal-panel"]:not(:fullscreen) {
+  border: 3px solid;
+  border-color: var(--ro-raised);
+}
+
+/* Menus and dialogs, raised. Not public API: picked by data-slots of the UI
+   library. */
+[data-slot="dialog-content"],
+[data-slot="popover-content"],
+[data-slot="dropdown-menu-content"],
+[data-slot="context-menu-content"] {
+  border: 2px solid;
+  border-color: var(--ro-raised);
+}
+
+/* The search: a sunken white field. */
+[data-slot="search-trigger"] {
+  --c-surface: var(--ro-field);
+  --c-overlay: var(--ro-face);
+  --c-fg: var(--ro-field-fg);
+  --c-bright-fg: var(--ro-field-fg);
+  --c-muted: var(--ro-field-muted);
+  background-color: var(--ro-field);
+  color: var(--ro-field-fg);
+  border: 2px solid;
+  border-color: var(--ro-sunken);
+}
+
+/* ---- Buttons ------------------------------------------------------------ */
+
+/* Raised, and sunken while pressed or on.
+
+   Not public API: buttons carry no data-slot, so these pick the framed ones
+   in the bars and the rail's tiles by their utility classes. The bars are the
+   title bar, the filters and, on a tablet, the header the filters are in. */
+:is(
+    [data-slot="title-bar"],
+    [data-slot="filter-bar"],
+    [data-slot="content-panel"] > :has(> [data-slot="filter-bar"])
+  )
+  :is(button, a, div):is([class~="bg-surface"], [class~="border-border"]):not(
+    [data-slot="search-trigger"],
+    [data-slot="search-trigger"] *
+  ) {
+  --c-bg: var(--ro-face);
+  --c-fg: var(--ro-field-fg);
+  --c-muted: var(--ro-field-muted);
+  --c-primary: var(--ro-accent);
+  color: var(--c-fg);
+  background-color: var(--ro-face);
+  border: 2px solid;
+  border-color: var(--ro-raised);
+}
+:is(
+    [data-slot="title-bar"],
+    [data-slot="filter-bar"],
+    [data-slot="content-panel"] > :has(> [data-slot="filter-bar"])
+  )
+  :is(button, a):is([aria-pressed="true"], [data-state="open"]):not(
+    [data-slot="search-trigger"] *
+  ) {
+  color: var(--c-fg);
+  background-color: var(--c-overlay);
+  border: 2px solid;
+  border-color: var(--ro-sunken);
+}
+[data-slot="workspace-rail"] [class~="size-11"][class~="rounded-card"] {
+  color: var(--c-fg);
+  background-color: var(--ro-face);
+  border: 2px solid;
+  border-color: var(--ro-raised);
+}
+[data-slot="workspace-rail"]
+  [class~="size-11"][class~="rounded-card"]:is(
+    :active,
+    [class~="bg-primary/15"]
+  ) {
+  background-color: var(--c-overlay);
+  border-color: var(--ro-sunken);
+}
+:is(
+    [data-slot="title-bar"],
+    [data-slot="filter-bar"],
+    [data-slot="content-panel"] > :has(> [data-slot="filter-bar"])
+  )
+  :is(button, a):is([class~="bg-surface"], [class~="border-border"]):active {
+  border-color: var(--ro-sunken);
+}
+
+/* The two buttons floating at the bottom right (play and Discover): square
+   and raised. Their soft shadow goes (only Tailwind's shadow part, so the
+   focus ring, which shares box-shadow with it, still shows). */
+[class~="fixed"][class~="rounded-full"][class~="size-14"] {
+  --tw-shadow: 0 0 #0000;
+  color: var(--ro-field-fg);
+  background-color: var(--ro-face);
+  border: 3px solid;
+  border-color: var(--ro-raised);
+  border-radius: 0;
+}
+
+/* ---- Files -------------------------------------------------------------- */
+
+/* Little raised windows. Selected, peeked and focused cards show it with
+   their border color, which is left to the app. */
+[data-slot="media-card"] {
+  border-width: 2px;
+}
+[data-slot="media-card"]:not([data-selected], [aria-current]) {
+  border-color: var(--ro-raised);
+}
+[data-slot="media-card"][aria-current="true"],
+[data-slot="folder-card"][aria-current="true"] {
+  outline: 1px dotted var(--ro-light);
+  outline-offset: 3px;
+}
+
+/* Rows have no fill of their own and would lie on the desktop. The
+   app's tint for a selected one is see-through, so it is mixed into the
+   fill instead. */
+:is([data-slot="media-row"], [data-slot="folder-row"]):not([data-selected]) {
+  background-color: var(--c-surface);
+}
+:is([data-slot="media-row"], [data-slot="folder-row"]):not(
+    [data-selected]
+  ):hover {
+  background-color: var(--c-hover);
+}
+:is([data-slot="media-row"], [data-slot="folder-row"])[data-selected] {
+  background-color: color-mix(in oklab, var(--c-primary) 22%, var(--c-surface));
+}
+
+/* ---- On a phone --------------------------------------------------------- */
+
+/* A paired phone's page has the same parts, built differently: rounder, and
+   with the filters inside the title bar. These bring it back to the desktop's
+   look. Not public API: data-panel, which only the phone's page has, and the
+   utility classes. Without them the phone just looks a little softer. */
+
+/* The list's panel is filled with --c-bg at 80%, which would gray the desktop
+   behind it. The strips on it are painted instead. */
+[data-panel][data-slot="content-panel"] {
+  background-color: transparent;
+}
+[data-panel] > :has(> [data-slot="filter-bar"]),
+[data-panel] [role="row"]:has(> [role="columnheader"]),
+[data-panel] > [data-slot="status-bar"],
+[data-slot="audio-player-bar"] {
+  background-color: var(--c-bg);
+}
+[data-panel] > :has(> [data-slot="filter-bar"]) {
+  color: var(--c-fg);
+}
+
+/* Square corners for the parts with a radius of their own. The round play
+   button and sliders stay round, as on the desktop. */
+[data-panel][class],
+[data-panel] [class*="rounded-"]:not([class~="rounded-full"]),
+[data-panel] [data-slot="filter-bar"] button,
+[data-panel] [data-slot="media-row"] * {
+  border-radius: 0;
+}
+
+/* The panels stand out like windows. */
+[data-panel]:not([data-slot]) {
+  border: 2px solid;
+  border-color: var(--ro-raised);
+}
+
+/* The filters: a gray strip under the blue title bar, as on the desktop, out
+   to the edges of the panel (its padding is 0.75rem). */
+[data-panel] [data-slot="filter-bar"] {
+  border: 0;
+}
+[data-panel][data-slot="title-bar"] > [data-slot="filter-bar"] {
+  --c-border: var(--ro-line);
+  --c-warn: var(--ro-warn);
+  margin: 0 -0.75rem -0.75rem;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--ro-panel);
+  border-top: 2px solid var(--ro-light);
+}
+
+/* The names under a tablet's thumbnails and the message of an empty list lie
+   on the desktop. */
+[data-panel] button:has(> [data-slot="media-card"]) > span:last-child,
+[data-panel][data-slot="content-panel"] p[class~="text-center"] {
+  color: #ffffff;
+}
+
+/* No rail beside the list on a phone, so the icons move to its corner. */
+html[data-appearance]
+  body:has([data-panel]):not(:has([data-slot="workspace-rail"])) {
+  background-position: left 24px bottom 56px;
+}
