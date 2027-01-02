@@ -32,6 +32,7 @@ Made and kept by Zabuton, the makers of Meguri.
 | Theme | Look | Dark | Light |
 | ----- | ---- | ---- | ----- |
 | [Aquarium](themes/official/aquarium/) | Fish, bubbles and jellyfish under the sea | ![Aquarium, dark](themes/official/aquarium/dark.png) | ![Aquarium, light](themes/official/aquarium/light.png) |
+| [Aurora](themes/official/aurora/) | Polar lights under a starry sky | ![Aurora, dark](themes/official/aurora/dark.png) | ![Aurora, light](themes/official/aurora/light.png) |
 | [Blue](themes/official/blue/) | A blue frame around a plain gray app | ![Blue, dark](themes/official/blue/dark.png) | ![Blue, light](themes/official/blue/light.png) |
 | [Candy](themes/official/candy/) | Candy pop, from kizami | ![Candy, dark](themes/official/candy/dark.png) | ![Candy, light](themes/official/candy/light.png) |
 | [Cinema](themes/official/cinema/) | A night at the movies behind a red curtain | ![Cinema, dark](themes/official/cinema/dark.png) | ![Cinema, light](themes/official/cinema/light.png) |

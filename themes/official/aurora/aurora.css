@@ -1,0 +1,113 @@
+/*
+ * @name Aurora
+ * @author Zabuton
+ * @description Polar lights under a starry sky
+ *
+ * A Meguri CSS theme.
+ *
+ * Curtains of polar light hang behind the files: two layers that drift at
+ * different speeds and slowly brighten and dim. The dark variant is a polar
+ * night, vivid lights and a sky full of stars over snowy mountains and
+ * conifers. The light one is a polar twilight, the same lights, pale, over
+ * icebergs and a few penguins. Everything stops when the system asks for
+ * reduced motion. Picked by the app's light / dark switch through
+ * html[data-appearance]. Uses the public API described in Meguri's
+ * docs/theming.md, but for the last section, for a paired phone, which says
+ * so.
+ *
+ * To use it, put this file in the themes folder and pick "Aurora" in the
+ * Settings > General > Theme list ("Open themes folder" below it shows where
+ * the folder is).
+ */
+
+/* ---- Palette: dark ------------------------------------------------------ */
+
+html[data-appearance="dark"] {
+  --c-bg: #0a1226;
+  --c-surface: #121c36;
+  --c-overlay: #212e50;
+  --c-hover: #2a3960;
+  --c-border: #354670;
+  --c-border-strong: #6f84b0;
+
+  --c-muted: #9aabcc;
+  --c-secondary-fg: #bccae4;
+  --c-fg: #e4ecfa;
+  --c-bright-fg: #ffffff;
+  --c-highlight: #ffffff;
+
+  --c-primary: #5ff0b0;
+  --c-info: #7cc7ff;
+  --c-accent2: #66dfe6;
+  --c-success: #8be28b;
+  --c-warn: #ffc76b;
+  --c-error: #ff8f9c;
+  --c-secondary-accent: #c4a1ff;
+  --c-special: #f09be0;
+
+  --c-chrome: #0b1530;
+}
+
+/* ---- Palette: light ----------------------------------------------------- */
+
+html[data-appearance="light"] {
+  --c-bg: #f1f6fb;
+  --c-surface: #e6eef6;
+  --c-overlay: #cad8e6;
+  --c-hover: #b9cbdd;
+  --c-border: #a3b8cd;
+  --c-border-strong: #5f7d99;
+
+  --c-muted: #4a5e75;
+  --c-secondary-fg: #35485e;
+  --c-fg: #14243a;
+  --c-bright-fg: #05101f;
+  --c-highlight: #05101f;
+
+  --c-primary: #00695f;
+  --c-info: #0a5fa0;
+  --c-accent2: #6b46b8;
+  --c-success: #1b7040;
+  --c-warn: #8a5300;
+  --c-error: #b3302b;
+  --c-secondary-accent: #a0357f;
+  --c-special: #a0357f;
+
+  --c-chrome: #1f6675;
+}
+/* ---- The frame ---------------------------------------------------------- */
+
+/* The palette is redefined inside the bars, so their icons, fields, hover
+   states and the selected workspace's marker follow without touching each
+   element. */
+html[data-appearance="dark"]
+  :is([data-slot="workspace-rail"], [data-slot="title-bar"]) {
+  --c-bg: #0b1530;
+  --c-surface: #13203f;
+  --c-overlay: #1d2c50;
+  --c-hover: #273860;
+  --c-border: #2f426c;
+  --c-border-strong: #667ba8;
+  --c-muted: #a6b6d4;
+  --c-secondary-fg: #c6d2e8;
+  --c-fg: #eef3fc;
+  --c-bright-fg: #ffffff;
+  --c-primary: #5ff0b0;
+}
+html[data-appearance="light"]
+  :is([data-slot="workspace-rail"], [data-slot="title-bar"]) {
+  --c-bg: #1f6675;
+  --c-surface: #1a5764;
+  --c-overlay: #164b57;
+  --c-hover: #3a7c8a;
+  --c-border: #4f8c98;
+  --c-border-strong: #8ab4bd;
+  --c-muted: #dcecef;
+  --c-secondary-fg: #edf6f7;
+  --c-fg: #ffffff;
+  --c-bright-fg: #ffffff;
+  --c-primary: #ffffff;
+  /* The heart and the stars of a phone's filters, which sit on it. */
+  --c-error: #ffc9c2;
+  --c-warn: #ffd98a;
+}
